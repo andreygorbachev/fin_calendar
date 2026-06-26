@@ -48,7 +48,7 @@ namespace fin_calendar
 		const std::chrono::year_month_day& end
 	) const noexcept -> T
 	{
-		return 1;
+		return T{ 1 };
 	}
 
 }
