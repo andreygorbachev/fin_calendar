@@ -25,7 +25,7 @@
 #include <gtest/gtest.h>
 
 #include <chrono>
-#include <exception>
+#include <stdexcept>
 
 #include "setup.h"
 
@@ -101,6 +101,17 @@ namespace fin_calendar
 		const auto& c = make_calendar_all_holidays();
 
 		EXPECT_THROW(bdc.adjust(c.get_schedule().get_period().get_until(), c), out_of_range);
+	}
+
+	TEST(modified_following, adjust5)
+	{
+		// what if we have a not ok date?
+
+		const auto bdc = modified_following{};
+
+		const auto& c = make_calendar_england();
+
+		// ToDo
 	}
 
 }

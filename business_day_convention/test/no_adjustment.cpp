@@ -25,7 +25,6 @@
 #include <gtest/gtest.h>
 
 #include <chrono>
-#include <exception>
 
 #include "setup.h"
 
@@ -57,6 +56,17 @@ namespace fin_calendar
 		const auto d = sys_days{ 2023y / January / 1d };
 
 		EXPECT_EQ(d, bdc.adjust(d, c));
+	}
+
+	TEST(no_adjustment, adjust3)
+	{
+		// what if we have a calendar without any business days?
+
+		const auto bdc = no_adjustment{};
+
+		const auto& c = make_calendar_england();
+
+		// ToDo
 	}
 
 }

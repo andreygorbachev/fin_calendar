@@ -25,7 +25,7 @@
 #include <gtest/gtest.h>
 
 #include <chrono>
-#include <exception>
+#include <stdexcept>
 
 #include "setup.h"
 
@@ -85,6 +85,22 @@ namespace fin_calendar
 		const auto& c = make_calendar_all_holidays();
 
 		EXPECT_THROW(bdc.adjust(c.get_schedule().get_period().get_from(), c), out_of_range);
+	}
+
+	TEST(preceding, adjust5)
+	{
+		// what if we have a not ok date?
+
+		const auto bdc = preceding{};
+
+		const auto& c = make_calendar_england();
+
+		const auto d1 = 2026y / June / 31d; // effectively first of July (Wednesday)
+		const auto r1 = 2026y / June / 31d;
+		EXPECT_EQ(r1, bdc.adjust(d1, c));
+		const auto d2 = 2026y / February / 29d; // effectively first of March (Sunday)
+		const auto r2 = 2026y / February / 27d;
+		EXPECT_EQ(r2, bdc.adjust(d2, c));
 	}
 
 }
