@@ -41,8 +41,8 @@ namespace fin_calendar
 
 	public:
 
-		auto get_payment_date() const noexcept -> const std::chrono::year_month_day&;
-		auto get_amount() const noexcept -> const T&;
+		[[nodiscard]] auto get_payment_date() const noexcept -> const std::chrono::year_month_day&;
+		[[nodiscard]] auto get_amount() const noexcept -> const T&;
 
 	private:
 
