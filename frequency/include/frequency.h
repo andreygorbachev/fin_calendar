@@ -42,7 +42,7 @@ namespace fin_calendar
     template<typename... Ts>
     overloaded(Ts...) -> overloaded<Ts...>;
 
-    inline auto advance(std::chrono::year_month_day ymd, const frequency& f) -> std::chrono::year_month_day
+    inline [[nodiscard]] auto advance(std::chrono::year_month_day ymd, const frequency& f) -> std::chrono::year_month_day
     {
         std::visit(
             overloaded{

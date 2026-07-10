@@ -46,7 +46,7 @@ namespace fin_calendar
 	>;
 
 
-	inline auto make_business_day(
+	inline [[nodiscard]] auto make_business_day(
 		const std::chrono::year_month_day& ymd,
 		const business_day_convention& bdc,
 		const gregorian::calendar& cal
@@ -62,7 +62,7 @@ namespace fin_calendar
 	}
 
 	// maybe in this project we should only use year_month_day
-	inline auto make_business_day(
+	inline [[nodiscard]] auto make_business_day(
 		const std::chrono::sys_days& sd,
 		const business_day_convention& bdc,
 		const gregorian::calendar& cal
