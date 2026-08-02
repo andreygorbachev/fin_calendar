@@ -36,12 +36,12 @@ namespace fin_calendar
 
 	public:
 
-		auto adjust(
+		[[nodiscard]] auto adjust(
 			const std::chrono::year_month_day& ymd,
 			const gregorian::calendar& cal
 		) const /*noexcept*/ -> std::chrono::year_month_day;
 
-		auto adjust(
+		[[nodiscard]] auto adjust(
 			const std::chrono::sys_days& sd,
 			const gregorian::calendar& cal
 		) const /*noexcept*/ -> std::chrono::sys_days;
@@ -50,7 +50,7 @@ namespace fin_calendar
 
 
 
-	inline auto no_adjustment::adjust(
+	[[nodiscard]] inline auto no_adjustment::adjust(
 		const std::chrono::year_month_day& ymd,
 		const gregorian::calendar& cal
 	) const /*noexcept*/ -> std::chrono::year_month_day
@@ -58,7 +58,7 @@ namespace fin_calendar
 		return gregorian::NoAdjustment.adjust(ymd, cal);
 	}
 
-	inline auto no_adjustment::adjust(
+	[[nodiscard]] inline auto no_adjustment::adjust(
 		const std::chrono::sys_days& sd,
 		const gregorian::calendar& cal
 	) const /*noexcept*/ -> std::chrono::sys_days

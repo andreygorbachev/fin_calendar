@@ -100,7 +100,7 @@ namespace fin_calendar
 
 		const auto& c = make_calendar_all_holidays();
 
-		EXPECT_THROW(bdc.adjust(c.get_schedule().get_period().get_from(), c), out_of_range);
+		EXPECT_THROW(static_cast<void>(bdc.adjust(c.get_schedule().get_period().get_from(), c)), out_of_range);
 	}
 
 	TEST(modified_preceding, adjust5)

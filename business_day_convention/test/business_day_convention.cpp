@@ -21,11 +21,15 @@
 // SOFTWARE.
 
 #include <business_day_convention.h>
+#include <no_adjustment.h>
+#include <following.h>
+#include <modified_following.h>
+#include <preceding.h>
+#include <modified_preceding.h>
 
 #include <gtest/gtest.h>
 
 #include <chrono>
-#include <exception>
 
 #include "setup.h"
 
