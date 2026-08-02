@@ -35,7 +35,7 @@ namespace fin_calendar
 	public:
 
 		// should we use gregorian::period instead of start/end?
-		auto fraction(
+		[[nodiscard]] auto fraction(
 			const std::chrono::year_month_day& start,
 			const std::chrono::year_month_day& end
 		) const noexcept -> T; // how does T interact with noexcept? (maybe we should live without noexcept, or restrict the template)
@@ -44,7 +44,7 @@ namespace fin_calendar
 
 
 	template<typename T>
-	auto thirty_360<T>::fraction(
+	[[nodiscard]] auto thirty_360<T>::fraction(
 		const std::chrono::year_month_day& start,
 		const std::chrono::year_month_day& end
 	) const noexcept -> T

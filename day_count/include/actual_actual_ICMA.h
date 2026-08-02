@@ -34,7 +34,7 @@ namespace fin_calendar
 
 	public:
 
-		auto fraction(
+		[[nodiscard]] auto fraction(
 			const std::chrono::year_month_day& start,
 			const std::chrono::year_month_day& end
 		) const noexcept -> T;
@@ -44,7 +44,7 @@ namespace fin_calendar
 
 	// mock it up for now
 	template<typename T>
-	auto actual_actual_ICMA<T>::fraction(
+	[[nodiscard]] auto actual_actual_ICMA<T>::fraction(
 		const std::chrono::year_month_day& start,
 		const std::chrono::year_month_day& end
 	) const noexcept -> T

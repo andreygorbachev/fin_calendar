@@ -37,7 +37,7 @@ namespace fin_calendar
 
 	public:
 
-		auto fraction(
+		[[nodiscard]] auto fraction(
 			const std::chrono::year_month_day& start,
 			const std::chrono::year_month_day& end
 		) const noexcept -> T;
@@ -46,7 +46,7 @@ namespace fin_calendar
 
 
 	template<typename T>
-	auto actual_actual<T>::fraction(
+	[[nodiscard]] auto actual_actual<T>::fraction(
 		const std::chrono::year_month_day& start,
 		const std::chrono::year_month_day& end
 	) const noexcept -> T

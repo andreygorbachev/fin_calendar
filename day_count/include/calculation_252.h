@@ -43,7 +43,7 @@ namespace fin_calendar
 
 	public:
 
-		auto fraction(
+		[[nodiscard]] auto fraction(
 			const std::chrono::year_month_day& start,
 			const std::chrono::year_month_day& end
 		) const -> T;
@@ -63,7 +63,7 @@ namespace fin_calendar
 
 
 	template<typename T>
-	auto calculation_252<T>::fraction(
+	[[nodiscard]] auto calculation_252<T>::fraction(
 		const std::chrono::year_month_day& start,
 		const std::chrono::year_month_day& end
 	) const -> T
