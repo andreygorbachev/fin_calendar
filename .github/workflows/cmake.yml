@@ -23,7 +23,9 @@ jobs:
     - name: Configure CMake
       # Configure CMake in a 'build' subdirectory. `CMAKE_BUILD_TYPE` is only required if you are using a single-configuration generator such as make.
       # See https://cmake.org/cmake/help/latest/variable/CMAKE_BUILD_TYPE.html?highlight=cmake_build_type
-      run: cmake -B ${{github.workspace}}/build -DCMAKE_BUILD_TYPE=${{env.BUILD_TYPE}}
+      # (Visual Studio is a multi-configuration generator, so the configuration is chosen by --config and -C below instead,
+      # and passing CMAKE_BUILD_TYPE here gives a warning that it was not used)
+      run: cmake -B ${{github.workspace}}/build
 
     - name: Build
       # Build your program with the given configuration
@@ -59,6 +61,28 @@ jobs:
       # Execute tests defined by the CMake configuration.
       # See https://cmake.org/cmake/help/latest/manual/ctest.1.html for more detail
       run: ctest -C ${{env.BUILD_TYPE}}
+
+  linux-sanitizers:
+    # The same as linux-build, but built with AddressSanitizer and UndefinedBehaviorSanitizer,
+    # which stop a program at the first invalid memory access (e.g. a dangling reference) or undefined behaviour
+    runs-on: ubuntu-26.04
+
+    steps:
+    - uses: actions/checkout@v5
+
+    - name: Configure CMake
+      # (-fno-var-tracking-assignments avoids a GCC note for very large test functions when building with -g;
+      # sanitizer reports still have file and line numbers)
+      run: >
+        cmake -B ${{github.workspace}}/build -DCMAKE_BUILD_TYPE=RelWithDebInfo
+        "-DCMAKE_CXX_FLAGS=-fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer -fno-var-tracking-assignments"
+
+    - name: Build
+      run: cmake --build ${{github.workspace}}/build --config RelWithDebInfo
+
+    - name: Test
+      working-directory: ${{github.workspace}}/build
+      run: ctest -C RelWithDebInfo --output-on-failure
       
   macos-build:
     # The CMake configure and build commands are platform agnostic and should work equally well on Windows or Mac.
