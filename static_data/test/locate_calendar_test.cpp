@@ -44,9 +44,9 @@ namespace fin_calendar
 			// before and after the bank holiday for the State Funeral of Queen Elizabeth II was announced
 			for (const auto& as_of_date : { 2022y / September / 9d, 2022y / September / 10d })
 				EXPECT_EQ(
-					&gregorian::static_data::locate_calendar("Europe/London", as_of_date),
-					&locate_calendar("GBLO", as_of_date)
-				); // the same calendar, not a copy
+					gregorian::static_data::locate_calendar("Europe/London", as_of_date),
+					locate_calendar("GBLO", as_of_date)
+				);
 
 			EXPECT_TRUE(locate_calendar("GBLO", 2022y / September / 9d).is_business_day(2022y / September / 19d));
 			EXPECT_FALSE(locate_calendar("GBLO", 2022y / September / 10d).is_business_day(2022y / September / 19d));

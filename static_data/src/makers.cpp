@@ -46,7 +46,9 @@ namespace fin_calendar
 		static auto _make_calendar_registry() -> _calendar_registry
 		{
 			auto registry = _calendar_registry{
-				{ "EUTA", EU::make_T2_calendar_versions() } // TARGET
+				{ "EUTA", EU::make_T2_calendar_versions() }, // TARGET
+
+				{ "GBLO", gregorian::static_data::_locate_calendar_versions("Europe/London") } // London: the same days as the bank holidays in England (a copy, with all the versions)
 			};
 
 			for (auto& [business_center, versions] : registry)
@@ -64,10 +66,6 @@ namespace fin_calendar
 
 		auto locate_calendar(string_view business_center, year_month_day as_of_date) -> const gregorian::calendar&
 		{
-			// London: the same days as the bank holidays in England, so it defers to Europe/London (with all its versions)
-			if (business_center == "GBLO")
-				return gregorian::static_data::locate_calendar("Europe/London", as_of_date);
-
 			return gregorian::static_data::_locate_calendar(_get_calendar_registry(), business_center, as_of_date);
 		}
 
