@@ -59,6 +59,10 @@ namespace fin_calendar
 			EXPECT_EQ(gregorian::static_data::locate_calendar("Europe/Warsaw", as_of_date), locate_calendar("PLWA", as_of_date));
 			EXPECT_EQ(gregorian::static_data::locate_calendar("Africa/Johannesburg", as_of_date), locate_calendar("ZAJO", as_of_date));
 
+			EXPECT_EQ(gregorian::static_data::locate_calendar("Australia/Melbourne", as_of_date), locate_calendar("AUME", as_of_date));
+			EXPECT_EQ(gregorian::static_data::locate_calendar("Pacific/Auckland", as_of_date), locate_calendar("NZAU", as_of_date));
+			EXPECT_EQ(gregorian::static_data::locate_calendar("Pacific/Wellington", as_of_date), locate_calendar("NZWE", as_of_date));
+
 			EXPECT_EQ(locate_calendar("NYFD", as_of_date), locate_calendar("USNY", as_of_date));
 		}
 

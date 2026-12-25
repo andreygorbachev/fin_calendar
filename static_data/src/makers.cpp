@@ -75,7 +75,15 @@ namespace fin_calendar
 
 				{ "JPTO", Japan::make_BOJ_calendar_versions() }, // Tokyo: Bank of Japan business days (the national holidays and 31 December to 3 January): TONA publication
 
-				{ "ZAJO", gregorian::static_data::_locate_calendar_versions("Africa/Johannesburg") } // Johannesburg: so far the same days as the public holidays in South Africa (ZARONIA is published on exactly these days)
+				{ "ZAJO", gregorian::static_data::_locate_calendar_versions("Africa/Johannesburg") }, // Johannesburg: so far the same days as the public holidays in South Africa (ZARONIA is published on exactly these days)
+
+				{ "AUSY", Australia::make_Sydney_calendar_versions() }, // Sydney: the public holidays in New South Wales and the NSW Bank Holiday
+				{ "AUME", gregorian::static_data::_locate_calendar_versions("Australia/Melbourne") }, // Melbourne: the same days as the public holidays in Victoria
+				// (AONIA is published when banks are open in Sydney or Melbourne, so on the business days of AUSY & AUME)
+
+				{ "NZBD", New_Zealand::make_NZBD_calendar_versions() }, // New Zealand Business Day (from its adoption on 28 April 2025): the national public holidays
+				{ "NZAU", gregorian::static_data::_locate_calendar_versions("Pacific/Auckland") }, // Auckland: the same days as the public holidays there (the national ones and Auckland Anniversary Day)
+				{ "NZWE", gregorian::static_data::_locate_calendar_versions("Pacific/Wellington") } // Wellington: the same days as the public holidays there (the national ones and Wellington Anniversary Day)
 			};
 
 			for (auto& [business_center, versions] : registry)

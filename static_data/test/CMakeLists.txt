@@ -5,6 +5,8 @@ add_executable(${PROJECT_NAME}
   USA_test.cpp
   Brazil_test.cpp
   Mexico_test.cpp
+  Australia_test.cpp
+  New_Zealand_test.cpp
 )
 
 target_link_libraries(${PROJECT_NAME} PRIVATE

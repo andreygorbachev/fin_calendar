@@ -96,6 +96,20 @@ namespace fin_calendar
 
 		}
 
+		namespace Australia
+		{
+
+			[[nodiscard]] auto make_Sydney_calendar_versions() -> _calendar_versions;
+
+		}
+
+		namespace New_Zealand
+		{
+
+			[[nodiscard]] auto make_NZBD_calendar_versions() -> _calendar_versions;
+
+		}
+
 	}
 
 }
