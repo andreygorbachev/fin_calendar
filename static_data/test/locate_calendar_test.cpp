@@ -52,6 +52,16 @@ namespace fin_calendar
 			EXPECT_FALSE(locate_calendar("GBLO", 2022y / September / 10d).is_business_day(2022y / September / 19d));
 		}
 
+		TEST(locate_calendar, copies)
+		{
+			const auto as_of_date = 2026y / December / 25d;
+
+			EXPECT_EQ(gregorian::static_data::locate_calendar("Europe/Warsaw", as_of_date), locate_calendar("PLWA", as_of_date));
+			EXPECT_EQ(gregorian::static_data::locate_calendar("Africa/Johannesburg", as_of_date), locate_calendar("ZAJO", as_of_date));
+
+			EXPECT_EQ(locate_calendar("NYFD", as_of_date), locate_calendar("USNY", as_of_date));
+		}
+
 		TEST(locate_calendar, EUTA)
 		{
 			// TARGET is closed on 1 May, but not on the bank holidays in England

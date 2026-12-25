@@ -2,6 +2,13 @@
 
 add_library(${PROJECT_NAME}
   EU.cpp
+  USA.cpp
+  Japan.cpp
+  Canada.cpp
+  Brazil.cpp
+  Mexico.cpp
+  Sweden.cpp
+  Norway.cpp
   makers.cpp
 )
 

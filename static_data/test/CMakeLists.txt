@@ -2,6 +2,9 @@ project("${PROJECT_NAME}_test" LANGUAGES CXX)
 
 add_executable(${PROJECT_NAME}
   locate_calendar_test.cpp
+  USA_test.cpp
+  Brazil_test.cpp
+  Mexico_test.cpp
 )
 
 target_link_libraries(${PROJECT_NAME} PRIVATE

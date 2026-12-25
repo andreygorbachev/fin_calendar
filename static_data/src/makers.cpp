@@ -46,9 +46,36 @@ namespace fin_calendar
 		static auto _make_calendar_registry() -> _calendar_registry
 		{
 			auto registry = _calendar_registry{
+				// the names are FpML business center codes (https://www.fpml.org/coding-scheme/business-center);
+				// FpML only names most of them (e.g. a city), so which days a calendar follows is our choice, see the comments here and in the .cpp file of each country
+				//
+				// a calendar which has the same days as a calendar of a place in calendar_static-data is a copy of it (with all its versions), even if it is legally different:
+				// if they ever have different days, the copy is replaced with a calendar of its own
+
 				{ "EUTA", EU::make_T2_calendar_versions() }, // TARGET
 
-				{ "GBLO", gregorian::static_data::_locate_calendar_versions("Europe/London") } // London: the same days as the bank holidays in England (a copy, with all the versions)
+				{ "GBLO", gregorian::static_data::_locate_calendar_versions("Europe/London") }, // London: the same days as the bank holidays in England
+
+				{ "PLWA", gregorian::static_data::_locate_calendar_versions("Europe/Warsaw") }, // Warsaw: so far the same days as the public holidays in Poland (PolSTR is published on exactly these days)
+
+				{ "SEST", Sweden::make_Riksbank_calendar_versions() }, // Stockholm: the Riksbank's banking days (the public holidays, Midsummer Eve, Christmas Eve and New Year's Eve): SWESTR publication
+
+				{ "NOOS", Norway::make_Norges_Bank_calendar_versions() }, // Oslo: Norges Bank's settlement days (the public holidays and Christmas Eve): Nowa publication
+
+				{ "NYFD", USA::make_FRBNY_calendar_versions() }, // Federal Reserve Bank of New York business days: EFFR and OBFR publication
+				{ "USNY", USA::make_FRBNY_calendar_versions() }, // New York City business days (e.g. SOFR swap payments): legally different, but so far the same days as NYFD (see USA.cpp) - not America/New_York, which has other holidays
+				{ "USGS", USA::make_SIFMA_calendar_versions() }, // U.S. Government Securities business days: the SIFMA recommendations
+				// to be added later: NYSE
+
+				{ "CATO", Canada::make_IIAC_calendar_versions() }, // Toronto: the IIAC (from 2026 CFFiM) recommended closings of the domestic bond and money markets (the Toronto banking days, which CORRA follows)
+
+				{ "BRBD", Brazil::make_ANBIMA_calendar_versions() }, // Brazil business days: ANBIMA
+
+				{ "MXMC", Mexico::make_CNBV_calendar_versions() }, // Mexico City: CNBV
+
+				{ "JPTO", Japan::make_BOJ_calendar_versions() }, // Tokyo: Bank of Japan business days (the national holidays and 31 December to 3 January): TONA publication
+
+				{ "ZAJO", gregorian::static_data::_locate_calendar_versions("Africa/Johannesburg") } // Johannesburg: so far the same days as the public holidays in South Africa (ZARONIA is published on exactly these days)
 			};
 
 			for (auto& [business_center, versions] : registry)

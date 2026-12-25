@@ -46,6 +46,56 @@ namespace fin_calendar
 
 		}
 
+		namespace Sweden
+		{
+
+			[[nodiscard]] auto make_Riksbank_calendar_versions() -> _calendar_versions;
+
+		}
+
+		namespace Norway
+		{
+
+			[[nodiscard]] auto make_Norges_Bank_calendar_versions() -> _calendar_versions;
+
+		}
+
+		namespace USA
+		{
+
+			[[nodiscard]] auto make_FRBNY_calendar_versions() -> _calendar_versions;
+			[[nodiscard]] auto make_SIFMA_calendar_versions() -> _calendar_versions;
+
+		}
+
+		namespace Canada
+		{
+
+			[[nodiscard]] auto make_IIAC_calendar_versions() -> _calendar_versions;
+
+		}
+
+		namespace Brazil
+		{
+
+			[[nodiscard]] auto make_ANBIMA_calendar_versions() -> _calendar_versions;
+
+		}
+
+		namespace Mexico
+		{
+
+			[[nodiscard]] auto make_CNBV_calendar_versions() -> _calendar_versions;
+
+		}
+
+		namespace Japan
+		{
+
+			[[nodiscard]] auto make_BOJ_calendar_versions() -> _calendar_versions;
+
+		}
+
 	}
 
 }

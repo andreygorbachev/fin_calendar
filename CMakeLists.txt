@@ -43,5 +43,11 @@ add_subdirectory(day_count)
 add_subdirectory(cash_flow)
 add_subdirectory(static_data)
 
+if(${FIN-CALENDAR_BUILD_TESTS_AND_EXAMPLES})
+
+  add_subdirectory(example)
+
+endif()
+
 #set(CMAKE_EXPORT_PACKAGE_REGISTRY ON)
 #export(PACKAGE FinCalendar)

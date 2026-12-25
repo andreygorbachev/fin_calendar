@@ -83,6 +83,18 @@ jobs:
     - name: Test
       working-directory: ${{github.workspace}}/build
       run: ctest -C RelWithDebInfo --output-on-failure
+
+    - name: Run examples
+      # each example is run from its own directory, where its data files are copied by CMake
+      working-directory: ${{github.workspace}}/build/example
+      run: |
+        status=0
+        for exe in $(find . -type f -executable -name 'fin-calendar_example_*'); do
+          echo "::group::$exe"
+          (cd "$(dirname "$exe")" && "./$(basename "$exe")") || status=1
+          echo "::endgroup::"
+        done
+        exit $status
       
   macos-build:
     # The CMake configure and build commands are platform agnostic and should work equally well on Windows or Mac.
