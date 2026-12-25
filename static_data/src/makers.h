@@ -46,6 +46,13 @@ namespace fin_calendar
 
 		}
 
+		namespace Switzerland
+		{
+
+			[[nodiscard]] auto make_SIC_calendar_versions() -> _calendar_versions;
+
+		}
+
 		namespace Sweden
 		{
 

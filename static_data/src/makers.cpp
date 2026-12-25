@@ -56,6 +56,8 @@ namespace fin_calendar
 
 				{ "GBLO", gregorian::static_data::_locate_calendar_versions("Europe/London") }, // London: the same days as the bank holidays in England
 
+				{ "CHZU", Switzerland::make_SIC_calendar_versions() }, // Zurich: the days when SIC does not clear (the public holidays and Berchtold's Day): SARON publication
+
 				{ "PLWA", gregorian::static_data::_locate_calendar_versions("Europe/Warsaw") }, // Warsaw: so far the same days as the public holidays in Poland (PolSTR is published on exactly these days)
 
 				{ "SEST", Sweden::make_Riksbank_calendar_versions() }, // Stockholm: the Riksbank's banking days (the public holidays, Midsummer Eve, Christmas Eve and New Year's Eve): SWESTR publication
