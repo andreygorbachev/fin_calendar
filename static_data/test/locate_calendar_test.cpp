@@ -54,12 +54,10 @@ namespace fin_calendar
 
 		TEST(locate_calendar, EUTA)
 		{
-			// the same as Europe/T2 in calendar_static-data, until it is removed there
-			const auto as_of_date = 2026y / December / 25d;
-			EXPECT_EQ(
-				gregorian::static_data::locate_calendar("Europe/T2", as_of_date),
-				locate_calendar("EUTA", as_of_date)
-			);
+			// TARGET is closed on 1 May, but not on the bank holidays in England
+			const auto& cal = locate_calendar("EUTA", 2026y / December / 25d);
+			EXPECT_FALSE(cal.is_business_day(2026y / May / 1d));
+			EXPECT_TRUE(cal.is_business_day(2026y / May / 4d));
 
 			EXPECT_THROW(static_cast<void>(locate_calendar("EUTA", 2006y / December / 31d)), runtime_error); // before its first version
 		}

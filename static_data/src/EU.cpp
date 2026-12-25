@@ -51,8 +51,6 @@ namespace fin_calendar
 		namespace EU
 		{
 
-			// copied from calendar_static-data, where it is Europe/T2 (to be removed there once everything uses this one)
-
 			// from https://www.ecb.europa.eu/paym/target/t2/html/index.en.html
 			// (example of a calendar which did not exist in 2000)
 			auto make_T2_calendar_versions() -> _calendar_versions // should we give it a full name of TARGET2?
