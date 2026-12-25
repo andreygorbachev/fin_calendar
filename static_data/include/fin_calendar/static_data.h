@@ -22,6 +22,9 @@
 
 #pragma once
 
+// this header is in a folder, because calendar_static-data has a static_data.h too, and this library (among others) uses both:
+// <static_data.h> is for gregorian::static_data and <fin_calendar/static_data.h> is for fin_calendar::static_data
+
 #include <calendar.h>
 
 #include <chrono>

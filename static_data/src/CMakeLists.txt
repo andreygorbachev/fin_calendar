@@ -11,7 +11,7 @@ target_include_directories(${PROJECT_NAME} PUBLIC
 
 # to make IDE to show this file as part of the project
 target_sources(${PROJECT_NAME} PRIVATE
-  ../include/locate_calendar.h
+  ../include/fin_calendar/static_data.h
   makers.h
 )
 
