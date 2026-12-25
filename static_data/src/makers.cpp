@@ -20,14 +20,15 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 
-#include <locate_calendar.h>
+#include "locate_calendar.h"
+#include "makers.h"
 
+#include <calendar.h>
+#include <calendar_versions.h>
 #include <static_data.h>
 
-#include <gtest/gtest.h>
-
 #include <chrono>
-#include <stdexcept>
+#include <string_view>
 
 using namespace std;
 using namespace std::chrono;
@@ -39,23 +40,35 @@ namespace fin_calendar
 	namespace static_data
 	{
 
-		TEST(locate_calendar, GBLO)
-		{
-			// before and after the bank holiday for the State Funeral of Queen Elizabeth II was announced
-			for (const auto& as_of_date : { 2022y / September / 9d, 2022y / September / 10d })
-				EXPECT_EQ(
-					&gregorian::static_data::locate_calendar("Europe/London", as_of_date),
-					&locate_calendar("GBLO", as_of_date)
-				); // the same calendar, not a copy
+		using gregorian::static_data::_calendar_registry;
 
-			EXPECT_TRUE(locate_calendar("GBLO", 2022y / September / 9d).is_business_day(2022y / September / 19d));
-			EXPECT_FALSE(locate_calendar("GBLO", 2022y / September / 10d).is_business_day(2022y / September / 19d));
+
+		static auto _make_calendar_registry() -> _calendar_registry
+		{
+			auto registry = _calendar_registry{
+				{ "EUTA", EU::make_T2_calendar_versions() } // TARGET
+			};
+
+			for (auto& [business_center, versions] : registry)
+				gregorian::static_data::_remove_duplicate_versions(versions);
+
+			return registry;
 		}
 
-		TEST(locate_calendar, unknown)
+		static auto _get_calendar_registry() -> const _calendar_registry&
 		{
-			EXPECT_THROW(static_cast<void>(locate_calendar("foo", 2026y / December / 24d)), runtime_error);
-			EXPECT_THROW(static_cast<void>(locate_calendar("Europe/London", 2026y / December / 24d)), runtime_error); // does not fall back to calendar_static-data
+			static const auto registry = _make_calendar_registry();
+			return registry;
+		}
+
+
+		auto locate_calendar(string_view business_center, year_month_day as_of_date) -> const gregorian::calendar&
+		{
+			// London: the same days as the bank holidays in England, so it defers to Europe/London (with all its versions)
+			if (business_center == "GBLO")
+				return gregorian::static_data::locate_calendar("Europe/London", as_of_date);
+
+			return gregorian::static_data::_locate_calendar(_get_calendar_registry(), business_center, as_of_date);
 		}
 
 	}

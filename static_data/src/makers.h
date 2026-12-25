@@ -20,18 +20,12 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 
-#include "locate_calendar.h"
+#pragma once
 
-#include <calendar.h>
-#include <static_data.h>
+// this header is in src and not in include, because only the .cpp files of this library need it:
+// the users of the library (and its tests) should not see it (include is for the public headers)
 
-#include <chrono>
-#include <stdexcept>
-#include <string>
-#include <string_view>
-
-using namespace std;
-using namespace std::chrono;
+#include <calendar_versions.h>
 
 
 namespace fin_calendar
@@ -40,15 +34,17 @@ namespace fin_calendar
 	namespace static_data
 	{
 
-		auto locate_calendar(string_view business_center, year_month_day as_of_date) -> const gregorian::calendar&
-		{
-			// London: the same days as the bank holidays in England, so it defers to Europe/London (with all its versions)
-			if (business_center == "GBLO")
-				return gregorian::static_data::locate_calendar("Europe/London", as_of_date);
+		// the functions which make the calendars in the registry (makers.cpp); the sources of the data are in the .cpp files
 
-			throw runtime_error{ "calendar "s + string{ business_center } + " could not be located"s };
+		using gregorian::static_data::_calendar_versions;
+
+
+		namespace EU
+		{
+
+			[[nodiscard]] auto make_T2_calendar_versions() -> _calendar_versions;
+
 		}
-		// to become a registry when there is a calendar with its own data here
 
 	}
 
