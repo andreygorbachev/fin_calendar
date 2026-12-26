@@ -99,7 +99,7 @@ namespace fin_calendar
 			};
 
 			const auto as_of_date = 2026y / April / 9d;
-			const auto& SOFR_calendar = gregorian::static_data::locate_calendar("America/SOFR", as_of_date);
+			const auto& SOFR_calendar = locate_calendar("US/SOFR", as_of_date);
 			const auto& SIFMA_calendar = locate_calendar("USGS", as_of_date);
 
 			const auto SOFR_start_date = 2018y / April / 2d;

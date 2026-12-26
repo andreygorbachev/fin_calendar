@@ -41,6 +41,10 @@ namespace fin_calendar
 		//
 		// the names are FpML business center codes (http://www.fpml.org/coding-scheme/business-center), e.g. GBLO for London
 		//
+		// a calendar which has no FpML code has a name of our own, with a '/' (so far no FpML code has one, so it is clear which names are not FpML's):
+		// the ISO 3166 country code (as the FpML codes of places start with it), '/' and the usual name, e.g. US/SOFR;
+		// if FpML adds a code for it, the code is added here as well
+		//
 		// a name which is not here is an error, even if calendar_static-data has it (e.g. Europe/London):
 		// each financial calendar is a decision about which days it follows
 

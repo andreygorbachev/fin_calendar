@@ -48,6 +48,7 @@ namespace fin_calendar
 			auto registry = _calendar_registry{
 				// the names are FpML business center codes (https://www.fpml.org/coding-scheme/business-center);
 				// FpML only names most of them (e.g. a city), so which days a calendar follows is our choice, see the comments here and in the .cpp file of each country
+				// (a name with a '/' is not an FpML code, but our own name, see static_data.h)
 				//
 				// a calendar which has the same days as a calendar of a place in calendar_static-data is a copy of it (with all its versions), even if it is legally different:
 				// if they ever have different days, the copy is replaced with a calendar of its own
@@ -67,6 +68,7 @@ namespace fin_calendar
 				{ "NYFD", USA::make_FRBNY_calendar_versions() }, // Federal Reserve Bank of New York business days: EFFR and OBFR publication
 				{ "USNY", USA::make_FRBNY_calendar_versions() }, // New York City business days (e.g. SOFR swap payments): legally different, but so far the same days as NYFD (see USA.cpp) - not America/New_York, which has other holidays
 				{ "USGS", USA::make_SIFMA_calendar_versions() }, // U.S. Government Securities business days: the SIFMA recommendations
+				{ "US/SOFR", USA::make_SOFR_calendar_versions() }, // SOFR publication (and of its Index and Averages): USGS without some Good Fridays - not an FpML code
 				// to be added later: NYSE
 
 				{ "CATO", Canada::make_IIAC_calendar_versions() }, // Toronto: the IIAC (from 2026 CFFiM) recommended closings of the domestic bond and money markets (the Toronto banking days, which CORRA follows)
