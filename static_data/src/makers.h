@@ -123,6 +123,7 @@ namespace fin_calendar
 		{
 
 			[[nodiscard]] auto make_NZBD_calendar_versions() -> _calendar_versions;
+			[[nodiscard]] auto make_OCR_calendar_versions() -> _calendar_versions;
 
 		}
 

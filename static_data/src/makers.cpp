@@ -90,7 +90,8 @@ namespace fin_calendar
 
 				{ "NZBD", New_Zealand::make_NZBD_calendar_versions() }, // New Zealand Business Day (from its adoption on 28 April 2025): the national public holidays
 				{ "NZAU", gregorian::static_data::_locate_calendar_versions("Pacific/Auckland") }, // Auckland: the same days as the public holidays there (the national ones and Auckland Anniversary Day)
-				{ "NZWE", gregorian::static_data::_locate_calendar_versions("Pacific/Wellington") } // Wellington: the same days as the public holidays there (the national ones and Wellington Anniversary Day)
+				{ "NZWE", gregorian::static_data::_locate_calendar_versions("Pacific/Wellington") }, // Wellington: the same days as the public holidays there (the national ones and Wellington Anniversary Day)
+				{ "NZ/OCR", New_Zealand::make_OCR_calendar_versions() } // OCR Compound Index publication: NZBD from 2026, but its history is different - not an FpML code
 			};
 
 			for (auto& [business_center, versions] : registry)

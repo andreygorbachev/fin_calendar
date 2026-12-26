@@ -63,7 +63,7 @@ namespace fin_calendar
 		{
 			// the OCR Compound Index is published when banks are open in both Auckland and Wellington from 2021 to 2025 (its earlier history is different), and on the New Zealand Business Days from 2026
 			const auto as_of_date = 2026y / December / 25d;
-			const auto& OCR = gregorian::static_data::locate_calendar("Pacific/OCR", as_of_date);
+			const auto& OCR = locate_calendar("NZ/OCR", as_of_date);
 
 			const auto before = days_period{ 2021y / FirstDayOfJanuary, 2025y / LastDayOfDecember };
 			EXPECT_EQ(
