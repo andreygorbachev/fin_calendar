@@ -73,6 +73,7 @@ namespace fin_calendar
 			[[nodiscard]] auto make_FRBNY_calendar_versions() -> _calendar_versions;
 			[[nodiscard]] auto make_SIFMA_calendar_versions() -> _calendar_versions;
 			[[nodiscard]] auto make_SOFR_calendar_versions() -> _calendar_versions;
+			[[nodiscard]] auto make_NFP_calendar_versions() -> _calendar_versions;
 
 		}
 

@@ -69,6 +69,7 @@ namespace fin_calendar
 				{ "USNY", USA::make_FRBNY_calendar_versions() }, // New York City business days (e.g. SOFR swap payments): legally different, but so far the same days as NYFD (see USA.cpp) - not America/New_York, which has other holidays
 				{ "USGS", USA::make_SIFMA_calendar_versions() }, // U.S. Government Securities business days: the SIFMA recommendations
 				{ "US/SOFR", USA::make_SOFR_calendar_versions() }, // SOFR publication (and of its Index and Averages): USGS without some Good Fridays - not an FpML code
+				{ "US/NFP", USA::make_NFP_calendar_versions() }, // Employment Situation (non-farm payrolls) release dates - not an FpML code; does it need a better name than NFP?
 				// to be added later: NYSE
 
 				{ "CATO", Canada::make_IIAC_calendar_versions() }, // Toronto: the IIAC (from 2026 CFFiM) recommended closings of the domestic bond and money markets (the Toronto banking days, which CORRA follows)
