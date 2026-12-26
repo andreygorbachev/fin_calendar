@@ -23,7 +23,6 @@
 #include <fin_calendar/employment_situation_publication_day_holiday.h>
 
 #include <static_data.h>
-#include <adjust.h>
 
 #include <period.h>
 #include <schedule.h>
@@ -44,9 +43,6 @@ namespace fin_calendar
 
 	namespace static_data
 	{
-
-		using gregorian::static_data::adjust;
-
 
 		// Employment Situation release dates, as published by BLS:
 		// actual release dates from https://www.bls.gov/bls/news-release/empsit.htm (archived news releases, from 1994),
