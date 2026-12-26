@@ -22,9 +22,10 @@
 
 #include "makers.h"
 
+#include <fin_calendar/employment_situation_publication_day_holiday.h>
+
 #include <static_data.h>
 #include <adjust.h>
-#include <employment_situation_publication_day_holiday.h>
 #include <known_schedule.h>
 
 #include <period.h>
@@ -53,8 +54,6 @@ namespace fin_calendar
 
 		using gregorian::static_data::_make_known_schedule;
 		using gregorian::static_data::adjust;
-		using gregorian::static_data::EmploymentSituationAprilRelease;
-		using gregorian::static_data::EmploymentSituationRules;
 		using gregorian::static_data::Epoch;
 
 

@@ -2,6 +2,7 @@ project("${PROJECT_NAME}_test" LANGUAGES CXX)
 
 add_executable(${PROJECT_NAME}
   locate_calendar_test.cpp
+  employment_situation_publication_day_holiday_test.cpp
   USA_test.cpp
   Brazil_test.cpp
   Mexico_test.cpp
