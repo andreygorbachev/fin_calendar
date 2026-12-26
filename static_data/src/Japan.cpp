@@ -51,8 +51,8 @@ namespace fin_calendar
 		namespace Japan
 		{
 
-			const auto _NewYearsDay2 = named_holiday{ January / 2d };
-			const auto _NewYearsDay3 = named_holiday{ January / 3d };
+			constexpr auto _NewYearsDay2 = named_holiday{ January / 2d };
+			constexpr auto _NewYearsDay3 = named_holiday{ January / 3d };
 
 
 			// the Bank of Japan's holidays (Statement of Business Procedures, Article 4(1), in force since 1 April 1998, https://www.boj.or.jp/about/boj_law/ghousyo.htm):

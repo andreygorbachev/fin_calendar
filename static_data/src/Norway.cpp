@@ -73,8 +73,8 @@ namespace fin_calendar
 				// the page has one or two years at a time, earlier years are in the Wayback Machine (captures from 2019, with pages for 2018, 2019 and 2020 -
 				// to read: the Wayback Machine was mostly unavailable on December 24, 2026), so 2012 to 2025 are from the rules, with no currently known source
 
-				const auto _FirstOfMay = named_holiday{ May / 1d }; // 1. mai (offentlig høgtidsdag)
-				const auto _ConstitutionDay = named_holiday{ May / 17d }; // 17. mai (offentlig høgtidsdag, grunnlovsdagen)
+				constexpr auto _FirstOfMay = named_holiday{ May / 1d }; // 1. mai (offentlig høgtidsdag)
+				constexpr auto _ConstitutionDay = named_holiday{ May / 17d }; // 17. mai (offentlig høgtidsdag, grunnlovsdagen)
 
 				// the rules of Europe/Oslo in calendar_static-data (see there for the law, and for the date of Easter in it) and Christmas Eve
 				static auto _make_generated_schedule(util::years_period period) -> schedule

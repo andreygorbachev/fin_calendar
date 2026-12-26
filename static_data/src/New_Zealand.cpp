@@ -93,13 +93,13 @@ namespace fin_calendar
 			// but not after (the version is keyed on the NZFMA's decision, as for Pacific/New_Zealand in calendar_static-data)
 
 			// (Wellington and Auckland Anniversary Days as in calendar_static-data)
-			const auto _WellingtonActualDay = named_holiday{ January / 22d };
-			const auto _WellingtonFrom = offset_holiday{ &_WellingtonActualDay, days{ -3 } };
-			const auto _WellingtonAnniversaryDay = weekday_on_or_after_holiday{ &_WellingtonFrom, Monday }; // "observed on the Monday nearest to the actual day"
+			constexpr auto _WellingtonActualDay = named_holiday{ January / 22d };
+			constexpr auto _WellingtonFrom = offset_holiday{ &_WellingtonActualDay, days{ -3 } };
+			constexpr auto _WellingtonAnniversaryDay = weekday_on_or_after_holiday{ &_WellingtonFrom, Monday }; // "observed on the Monday nearest to the actual day"
 
-			const auto _AucklandActualDay = named_holiday{ January / 29d };
-			const auto _AucklandFrom = offset_holiday{ &_AucklandActualDay, days{ -3 } };
-			const auto _AucklandAnniversaryDay = weekday_on_or_after_holiday{ &_AucklandFrom, Monday }; // "observed on the Monday nearest to the actual day"
+			constexpr auto _AucklandActualDay = named_holiday{ January / 29d };
+			constexpr auto _AucklandFrom = offset_holiday{ &_AucklandActualDay, days{ -3 } };
+			constexpr auto _AucklandAnniversaryDay = weekday_on_or_after_holiday{ &_AucklandFrom, Monday }; // "observed on the Monday nearest to the actual day"
 
 
 			namespace OCR

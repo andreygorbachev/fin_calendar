@@ -59,7 +59,7 @@ namespace fin_calendar
 				constexpr auto until = Epoch.get_until().year();
 				static_assert(from <= Epoch.get_from().year(), "Non-standard [from, until] should cover Epoch");
 
-				const auto LabourDay = named_holiday{ std::chrono::May / std::chrono::day{ 1u } };
+				constexpr auto LabourDay = named_holiday{ std::chrono::May / std::chrono::day{ 1u } };
 
 				const auto rules = annual_holiday_storage{
 					&NewYearsDay,

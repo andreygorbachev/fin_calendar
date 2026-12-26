@@ -97,7 +97,7 @@ namespace fin_calendar
 
 				static auto _make_generated_schedule_0() -> schedule
 				{
-					const auto BankHoliday = weekday_indexed_holiday{ August / Monday[1] }; // the first Monday in August
+					constexpr auto BankHoliday = weekday_indexed_holiday{ August / Monday[1] }; // the first Monday in August
 
 					const auto rules = annual_holiday_storage{
 						&BankHoliday,

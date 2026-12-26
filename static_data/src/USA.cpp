@@ -58,15 +58,15 @@ namespace fin_calendar
 		namespace USA
 		{
 
-			const auto _MartinLutherKing = weekday_indexed_holiday{ January / Monday[3] }; // Birthday Of Martin Luther King, Jr.
-			const auto _Washington = weekday_indexed_holiday{ February / Monday[3] }; // Washington's Birthday
-			const auto _MemorialDay = weekday_last_holiday{ May / Monday[last] };
-			const auto _Juneteenth = named_holiday{ June / 19d }; // Emancipation Day
-			const auto _IndependenceDay = named_holiday{ July / 4d };
-			const auto _LaborDay = weekday_indexed_holiday{ September / Monday[1] };
-			const auto _ColumbusDay = weekday_indexed_holiday{ October / Monday[2] };
-			const auto _VeteransDay = named_holiday{ November / 11d };
-			const auto _ThanksgivingDay = weekday_indexed_holiday{ November / Thursday[4] };
+			constexpr auto _MartinLutherKing = weekday_indexed_holiday{ January / Monday[3] }; // Birthday Of Martin Luther King, Jr.
+			constexpr auto _Washington = weekday_indexed_holiday{ February / Monday[3] }; // Washington's Birthday
+			constexpr auto _MemorialDay = weekday_last_holiday{ May / Monday[last] };
+			constexpr auto _Juneteenth = named_holiday{ June / 19d }; // Emancipation Day
+			constexpr auto _IndependenceDay = named_holiday{ July / 4d };
+			constexpr auto _LaborDay = weekday_indexed_holiday{ September / Monday[1] };
+			constexpr auto _ColumbusDay = weekday_indexed_holiday{ October / Monday[2] };
+			constexpr auto _VeteransDay = named_holiday{ November / 11d };
+			constexpr auto _ThanksgivingDay = weekday_indexed_holiday{ November / Thursday[4] };
 
 
 

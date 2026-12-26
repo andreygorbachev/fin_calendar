@@ -53,9 +53,9 @@ namespace fin_calendar
 		namespace Switzerland
 		{
 
-			const auto _BerchtoldsDay = named_holiday{ January / 2d };
-			const auto _LabourDay = named_holiday{ May / 1d };
-			const auto _SwissNationalDay = named_holiday{ August / 1d };
+			constexpr auto _BerchtoldsDay = named_holiday{ January / 2d };
+			constexpr auto _LabourDay = named_holiday{ May / 1d };
+			constexpr auto _SwissNationalDay = named_holiday{ August / 1d };
 
 
 			// Zurich (CHZU): the days when SIC (Swiss Interbank Clearing, the payment system for the Swiss franc) does not clear, from SIX, "Schedule of clearing days"

@@ -56,15 +56,15 @@ namespace fin_calendar
 		namespace Brazil
 		{
 
-			const auto _TiradentesDay = named_holiday{ April / 21d };
-			const auto _LabourDay = named_holiday{ May / 1d };
-			const auto _ShroveMonday = offset_holiday{ &_Easter, days{ -47 - 1 } }; // should it be in the main library?
-			const auto _ShroveTuesday = offset_holiday{ &_Easter, days{ -46 - 1 } }; // should it be in the main library?
-			const auto _IndependenceDay = named_holiday{ September / 7d };
-			const auto _OurLadyOfAparecida = named_holiday{ October / 12d };
-			const auto _AllSoulsDay = named_holiday{ November / 2d }; // should it be in the main library?
-			const auto _RepublicProclamationDay = named_holiday{ November / 15d };
-			const auto _BlackConsciousnessDay = named_holiday{ November / 20d };
+			constexpr auto _TiradentesDay = named_holiday{ April / 21d };
+			constexpr auto _LabourDay = named_holiday{ May / 1d };
+			constexpr auto _ShroveMonday = offset_holiday{ &_Easter, days{ -47 - 1 } }; // should it be in the main library?
+			constexpr auto _ShroveTuesday = offset_holiday{ &_Easter, days{ -46 - 1 } }; // should it be in the main library?
+			constexpr auto _IndependenceDay = named_holiday{ September / 7d };
+			constexpr auto _OurLadyOfAparecida = named_holiday{ October / 12d };
+			constexpr auto _AllSoulsDay = named_holiday{ November / 2d }; // should it be in the main library?
+			constexpr auto _RepublicProclamationDay = named_holiday{ November / 15d };
+			constexpr auto _BlackConsciousnessDay = named_holiday{ November / 20d };
 
 			// the announcements (numbered in their order, 0 is before any of them, see static_data.h):
 			// 1 - Dia Nacional de Zumbi e da Consciência Negra, a new rule from 2024 - signed into law on December 21, 2023 (Law No. 14,759)

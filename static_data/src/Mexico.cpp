@@ -59,15 +59,15 @@ namespace fin_calendar
 		{
 
 			// there was also some changes announced in 2005 about shifting holidays to make long weekends - we are not yet handling the histical calendars
-			const auto _ConstitutionDay = weekday_indexed_holiday{ February / Monday[1] }; // Observance
-			const auto _BenitoJuarezsBirthday = weekday_indexed_holiday{ March / Monday[3] }; // Observance
-			const auto _LabourDay = named_holiday{ May / 1d };
-			const auto _IndependenceDay = named_holiday{ September / 16d };
-			const auto _AllSoulsDay = named_holiday{ November / 2d }; // should it be in the main library?
-			const auto _RevolutionDay = weekday_indexed_holiday{ November / Monday[3] }; // Observance
-			const auto _FeastOfOurLadyOfGuadalupe = named_holiday{ December / 12d };
+			constexpr auto _ConstitutionDay = weekday_indexed_holiday{ February / Monday[1] }; // Observance
+			constexpr auto _BenitoJuarezsBirthday = weekday_indexed_holiday{ March / Monday[3] }; // Observance
+			constexpr auto _LabourDay = named_holiday{ May / 1d };
+			constexpr auto _IndependenceDay = named_holiday{ September / 16d };
+			constexpr auto _AllSoulsDay = named_holiday{ November / 2d }; // should it be in the main library?
+			constexpr auto _RevolutionDay = weekday_indexed_holiday{ November / Monday[3] }; // Observance
+			constexpr auto _FeastOfOurLadyOfGuadalupe = named_holiday{ December / 12d };
 
-			const auto _InaugurationDay = cyclical_holiday{
+			constexpr auto _InaugurationDay = cyclical_holiday{
 				named_holiday{ October / 1d },
 				2024y, // before that it was December 1st, but moved to October 1st in 2024 - we are not yet handling the histical calendars
 				years{ 6 }
