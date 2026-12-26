@@ -76,6 +76,16 @@ namespace fin_calendar
 			EXPECT_THROW(static_cast<void>(locate_calendar("EUTA", 2006y / December / 31d)), runtime_error); // before its first version
 		}
 
+		TEST(locate_calendar, ILS_SHIR)
+		{
+			// SHIR is not published on the holidays in Israel and on some of the holidays abroad
+			const auto& cal = locate_calendar("ILS-SHIR", 2026y / December / 25d);
+			EXPECT_FALSE(cal.is_business_day(2026y / September / 21d)); // Day of Atonement (Yom Kippur)
+			EXPECT_FALSE(cal.is_business_day(2026y / December / 25d)); // Holiday abroad
+			EXPECT_FALSE(cal.is_business_day(2026y / December / 27d)); // Sunday (a working day in Israel)
+			EXPECT_TRUE(cal.is_business_day(2026y / December / 29d));
+		}
+
 		TEST(locate_calendar, unknown)
 		{
 			EXPECT_THROW(static_cast<void>(locate_calendar("foo", 2026y / December / 24d)), runtime_error);

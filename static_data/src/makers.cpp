@@ -77,6 +77,8 @@ namespace fin_calendar
 
 				{ "JPTO", Japan::make_BOJ_calendar_versions() }, // Tokyo: Bank of Japan business days (the national holidays and 31 December to 3 January): TONA publication
 
+				{ "ILS-SHIR", Israel::make_SHIR_calendar_versions() }, // SHIR publication: the dates announced by the Bank of Israel (one of the few FpML codes which name a rate and not a place)
+
 				{ "ZAJO", gregorian::static_data::_locate_calendar_versions("Africa/Johannesburg") }, // Johannesburg: so far the same days as the public holidays in South Africa (ZARONIA is published on exactly these days)
 
 				{ "AUSY", Australia::make_Sydney_calendar_versions() }, // Sydney: the public holidays in New South Wales and the NSW Bank Holiday

@@ -7,6 +7,7 @@ add_library(${PROJECT_NAME}
   Canada.cpp
   Brazil.cpp
   Mexico.cpp
+  Israel.cpp
   Switzerland.cpp
   Sweden.cpp
   Norway.cpp

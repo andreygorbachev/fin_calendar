@@ -103,6 +103,13 @@ namespace fin_calendar
 
 		}
 
+		namespace Israel
+		{
+
+			[[nodiscard]] auto make_SHIR_calendar_versions() -> _calendar_versions;
+
+		}
+
 		namespace Australia
 		{
 
