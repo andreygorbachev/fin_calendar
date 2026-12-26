@@ -76,6 +76,18 @@ namespace fin_calendar
 			EXPECT_THROW(static_cast<void>(locate_calendar("EUTA", 2006y / December / 31d)), runtime_error); // before its first version
 		}
 
+		TEST(locate_calendar, GB_MPC)
+		{
+			// before and after the announcement of September 15, 2022 was postponed to September 22, 2022
+			const auto& cal0 = locate_calendar("GB/MPC", 2022y / September / 8d);
+			EXPECT_TRUE(cal0.is_business_day(2022y / September / 15d));
+			EXPECT_FALSE(cal0.is_business_day(2022y / September / 22d));
+
+			const auto& cal1 = locate_calendar("GB/MPC", 2022y / September / 9d);
+			EXPECT_FALSE(cal1.is_business_day(2022y / September / 15d));
+			EXPECT_TRUE(cal1.is_business_day(2022y / September / 22d));
+		}
+
 		TEST(locate_calendar, ILS_SHIR)
 		{
 			// SHIR is not published on the holidays in Israel and on some of the holidays abroad

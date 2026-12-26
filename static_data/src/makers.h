@@ -46,6 +46,13 @@ namespace fin_calendar
 
 		}
 
+		namespace UK
+		{
+
+			[[nodiscard]] auto make_MPC_calendar_versions() -> _calendar_versions;
+
+		}
+
 		namespace Switzerland
 		{
 
