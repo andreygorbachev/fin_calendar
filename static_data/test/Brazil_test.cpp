@@ -48,7 +48,7 @@ namespace fin_calendar
 		using gregorian::static_data::Epoch;
 
 
-		TEST(static, ANBIMA)
+		TEST(static, BRBD)
 		{
 			// mostly a duplicate of a locate calendar test
 			const auto& cal0 = locate_calendar("BRBD", Epoch.get_from());

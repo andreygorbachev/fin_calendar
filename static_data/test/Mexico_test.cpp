@@ -48,7 +48,7 @@ namespace fin_calendar
 		using gregorian::static_data::Epoch;
 
 
-		TEST(static, CNBV)
+		TEST(static, MXMC)
 		{
 			const auto& cal0 = locate_calendar("MXMC", 2026y / January / 1d);
 //			const auto& cal0 = locate_calendar("MXMC", Epoch.get_from());

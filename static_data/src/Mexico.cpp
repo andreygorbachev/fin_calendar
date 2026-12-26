@@ -509,7 +509,7 @@ namespace fin_calendar
 
 
 			// from https://www.gob.mx/cnbv/acciones-y-programas/calendario-cnbv
-			auto make_CNBV_calendar_versions() -> _calendar_versions // is it a correct name? (CNBV?)
+			auto make_MXMC_calendar_versions() -> _calendar_versions
 			{
 				auto cal0 = calendar{
 					SaturdaySundayWeekend,

@@ -84,11 +84,11 @@ namespace fin_calendar
 			// CATO is the FpML business center code for Toronto: FpML only names the city, that these are its days is our choice (for the reasons above)
 			// early closes (1:00 pm ET, from 2025 1:30 pm ET) are not holidays and are not kept here
 
-			namespace IIAC
+			namespace CATO
 			{
 
 				// the announcements (numbered in their order, 0 is before any of them, see static_data.h):
-				// 1 - National Day for Truth and Reconciliation, a new rule from 2021 (_2021b and the later years) - announced on 25 June 2021 (see make_IIAC_calendar_versions for the source)
+				// 1 - National Day for Truth and Reconciliation, a new rule from 2021 (_2021b and the later years) - announced on 25 June 2021 (see make_CATO_calendar_versions for the source)
 
 				// Holiday Schedule 2012 member advisory (http://www.iiac.ca/welcome-to-iiac/resources/holiday-schedule/ as captured by the Wayback Machine on
 				// August 31, 2012, https://web.archive.org/web/20120831113118/http://www.iiac.ca/welcome-to-iiac/resources/holiday-schedule/;
@@ -431,19 +431,19 @@ namespace fin_calendar
 
 
 
-			// the IIAC (from 2026 CFFiM) recommended closings of the domestic bond and money markets (see IIAC above), from 2012
-			auto make_IIAC_calendar_versions() -> _calendar_versions
+			// the IIAC (from 2026 CFFiM) recommended closings of the domestic bond and money markets (see CATO above), from 2012
+			auto make_CATO_calendar_versions() -> _calendar_versions
 			{
 				auto cal0 = calendar{
 					SaturdaySundayWeekend,
-					IIAC::_make_known_schedule_0() +
-					IIAC::_make_generated_schedule_0()
+					CATO::_make_known_schedule_0() +
+					CATO::_make_generated_schedule_0()
 				};
 
 				auto cal1 = calendar{
 					SaturdaySundayWeekend,
-					IIAC::_make_known_schedule_1() +
-					IIAC::_make_generated_schedule_1()
+					CATO::_make_known_schedule_1() +
+					CATO::_make_generated_schedule_1()
 				};
 
 				// we do not know when each annual schedule was first published (each one seems to come out in November of the year before),

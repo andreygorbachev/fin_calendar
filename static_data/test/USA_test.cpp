@@ -50,7 +50,7 @@ namespace fin_calendar
 		using gregorian::static_data::Epoch;
 
 
-		TEST(static, SIFMA)
+		TEST(static, USGS)
 		{
 			const auto& cal0 = locate_calendar("USGS", Epoch.get_from());
 			EXPECT_FALSE(cal0.is_non_business_day(2012y / October / 30d)); // Hurricane Sandy
@@ -130,7 +130,7 @@ namespace fin_calendar
 			EXPECT_TRUE(cal2.is_business_day(2026y / February / 11d)); // adjusted due to government shutdown
 		}
 
-		TEST(static, FRBNY)
+		TEST(static, NYFD)
 		{
 			// FRBNY business days differ from federal ones only on the Friday before a Saturday holiday
 			// (the Federal Reserve Banks are open, federal employees are not)
@@ -187,7 +187,7 @@ namespace fin_calendar
 			}
 		}
 
-		TEST(static, FRBNY_Sunday)
+		TEST(static, NYFD_Sunday)
 		{
 			const auto& cal = locate_calendar("NYFD", 2026y / December / 19d);
 
@@ -205,7 +205,7 @@ namespace fin_calendar
 			EXPECT_TRUE(cal.is_business_day(2032y / December / 27d));
 		}
 
-		TEST(static, FRBNY_Juneteenth)
+		TEST(static, NYFD_Juneteenth)
 		{
 			const auto& cal0 = locate_calendar("NYFD", 2021y / June / 16d);
 			EXPECT_TRUE(cal0.is_business_day(2022y / June / 20d));
@@ -217,7 +217,7 @@ namespace fin_calendar
 			EXPECT_FALSE(cal1.is_business_day(2033y / June / 20d)); // from the generated part
 		}
 
-		TEST(static, FRBNY_start)
+		TEST(static, NYFD_start)
 		{
 			// covers the EFFR history published by the New York Fed (from July 3, 2000)
 			const auto& cal = locate_calendar("NYFD", 2026y / December / 19d);

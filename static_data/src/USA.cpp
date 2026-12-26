@@ -107,9 +107,9 @@ namespace fin_calendar
 			// to be added later: NYSE Business Day (a separate calendar; NYSE closes on the Friday before a Saturday holiday, e.g. July 3, 2026, and on Good Friday)
 			//
 			// FpML business center codes (https://www.fpml.org/coding-scheme/business-center, retrieved 19 December 2026): NYFD - New York Fed Business Day (this calendar),
-			// USNY - New York (New York City Business Day, e.g. SOFR swap payments), USGS - U.S. Government Securities Business Day (SIFMA below, US/SOFR below is its SOFR publication variant),
+			// USNY - New York (New York City Business Day, e.g. SOFR swap payments), USGS - U.S. Government Securities Business Day (the SIFMA recommendations, below, US/SOFR below is its SOFR publication variant),
 			// NYSE - New York Stock Exchange Business Day
-			namespace FRBNY
+			namespace NYFD
 			{
 
 				// the announcements (numbered in their order, 0 is before any of them, see static_data.h):
@@ -701,7 +701,7 @@ namespace fin_calendar
 			}
 
 
-			namespace SIFMA
+			namespace USGS
 			{
 
 				// the announcements (numbered in their order, 0 is before any of them, see static_data.h):
@@ -710,7 +710,7 @@ namespace fin_calendar
 				// 3 - the changed 2015 recommendations, with a noon early close on Good Friday (_2015b), as the rules give - known by December 23, 2014
 				// 4 - the National Day of Mourning for President George H.W. Bush (_2018b), a one-off - December 1, 2018
 				// 5 - Juneteenth, a new rule from 2022 (_2022b and the later years) - July 14, 2021
-				// (see make_SIFMA_calendar_versions for the sources)
+				// (see make_USGS_calendar_versions for the sources)
 
 				const auto _2012a = schedule::dates
 				{
@@ -1292,22 +1292,22 @@ namespace fin_calendar
 				// (see make_SOFR_calendar_versions for the sources)
 
 				// the years with the same days as SIFMA
-				using SIFMA::_2012a;
-				using SIFMA::_2012b;
-				using SIFMA::_2013;
-				using SIFMA::_2014;
-				using SIFMA::_2016;
-				using SIFMA::_2017;
-				using SIFMA::_2018a;
-				using SIFMA::_2018b;
-				using SIFMA::_2019;
-				using SIFMA::_2020;
-				using SIFMA::_2022a;
-				using SIFMA::_2022b;
-				using SIFMA::_2024;
-				using SIFMA::_2025;
-				using SIFMA::_2027;
-				using SIFMA::_2028;
+				using USGS::_2012a;
+				using USGS::_2012b;
+				using USGS::_2013;
+				using USGS::_2014;
+				using USGS::_2016;
+				using USGS::_2017;
+				using USGS::_2018a;
+				using USGS::_2018b;
+				using USGS::_2019;
+				using USGS::_2020;
+				using USGS::_2022a;
+				using USGS::_2022b;
+				using USGS::_2024;
+				using USGS::_2025;
+				using USGS::_2027;
+				using USGS::_2028;
 
 				// the years which are different: SOFR is not published on Good Friday, although SIFMA recommends only an early close
 				// (as the Employment Situation is released on it)
@@ -1898,18 +1898,18 @@ namespace fin_calendar
 			}
 
 
-			auto make_FRBNY_calendar_versions() -> _calendar_versions
+			auto make_NYFD_calendar_versions() -> _calendar_versions
 			{
 				auto cal0 = calendar{
 					SaturdaySundayWeekend,
-					FRBNY::_make_known_schedule_0() +
-					FRBNY::_make_generated_schedule_0()
+					NYFD::_make_known_schedule_0() +
+					NYFD::_make_generated_schedule_0()
 				};
 
 				auto cal1 = calendar{
 					SaturdaySundayWeekend,
-					FRBNY::_make_known_schedule_1() +
-					FRBNY::_make_generated_schedule_1()
+					NYFD::_make_known_schedule_1() +
+					NYFD::_make_generated_schedule_1()
 				};
 
 				return {
@@ -1939,42 +1939,42 @@ namespace fin_calendar
 			//
 			// is it the same as US Government Securities?
 			// also has something for UK and Japan (US securities trading in UK and Japan)
-			auto make_SIFMA_calendar_versions() -> _calendar_versions
+			auto make_USGS_calendar_versions() -> _calendar_versions
 			{
 				auto cal0 = calendar{
 					SaturdaySundayWeekend,
-					SIFMA::_make_known_schedule_0() +
-					SIFMA::_make_generated_schedule_0(util::years_period{ 2013y, Epoch.get_until().year() })
+					USGS::_make_known_schedule_0() +
+					USGS::_make_generated_schedule_0(util::years_period{ 2013y, Epoch.get_until().year() })
 				};
 
 				auto cal1 = calendar{
 					SaturdaySundayWeekend,
-					SIFMA::_make_known_schedule_1() +
-					SIFMA::_make_generated_schedule_0(util::years_period{ 2019y, Epoch.get_until().year() })
+					USGS::_make_known_schedule_1() +
+					USGS::_make_generated_schedule_0(util::years_period{ 2019y, Epoch.get_until().year() })
 				};
 
 				auto cal2 = calendar{
 					SaturdaySundayWeekend,
-					SIFMA::_make_known_schedule_2() +
-					SIFMA::_make_generated_schedule_0(util::years_period{ 2019y, Epoch.get_until().year() })
+					USGS::_make_known_schedule_2() +
+					USGS::_make_generated_schedule_0(util::years_period{ 2019y, Epoch.get_until().year() })
 				};
 
 				auto cal3 = calendar{
 					SaturdaySundayWeekend,
-					SIFMA::_make_known_schedule_3() +
-					SIFMA::_make_generated_schedule_0(util::years_period{ 2019y, Epoch.get_until().year() })
+					USGS::_make_known_schedule_3() +
+					USGS::_make_generated_schedule_0(util::years_period{ 2019y, Epoch.get_until().year() })
 				};
 
 				auto cal4 = calendar{
 					SaturdaySundayWeekend,
-					SIFMA::_make_known_schedule_4() +
-					SIFMA::_make_generated_schedule_0(util::years_period{ 2023y, Epoch.get_until().year() })
+					USGS::_make_known_schedule_4() +
+					USGS::_make_generated_schedule_0(util::years_period{ 2023y, Epoch.get_until().year() })
 				};
 
 				auto cal5 = calendar{
 					SaturdaySundayWeekend,
-					SIFMA::_make_known_schedule_5() +
-					SIFMA::_make_generated_schedule_5()
+					USGS::_make_known_schedule_5() +
+					USGS::_make_generated_schedule_5()
 				};
 
 				// should we consider Hurricane Sandy, Honor of Former President George H.W.Bush, etc as a separate (unscheduled?) calendar?

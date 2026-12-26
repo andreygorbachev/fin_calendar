@@ -56,7 +56,7 @@ namespace fin_calendar
 		namespace Sweden
 		{
 
-			namespace Riksbank // the Riksbank's banking days
+			namespace SEST // the Riksbank's banking days
 			{
 
 				// from Villkor för RIX och penningpolitiska instrument (the Terms and Conditions for RIX and Monetary Policy Instruments), November 2026, in force from November 16, 2026
@@ -497,7 +497,7 @@ namespace fin_calendar
 				};
 
 
-				// the known schedules, by announcement (see make_Riksbank_calendar_versions below) - from 2012, with the years with no currently known source (see above) from the rules
+				// the known schedules, by announcement (see make_SEST_calendar_versions below) - from 2012, with the years with no currently known source (see above) from the rules
 
 				static auto _make_known_schedule_1() -> schedule
 				{
@@ -552,55 +552,55 @@ namespace fin_calendar
 
 
 
-			// the Riksbank's banking days (see Riksbank above), from 2012
+			// the Riksbank's banking days (see SEST above), from 2012
 			// (with the rules of Europe/Stockholm in calendar_static-data, so a new version there would need a new version here too)
-			auto make_Riksbank_calendar_versions() -> _calendar_versions
+			auto make_SEST_calendar_versions() -> _calendar_versions
 			{
 				auto cal0 = calendar{
 					SaturdaySundayWeekend,
-					Riksbank::_make_generated_schedule(util::years_period{ Epoch.get_from().year(), Epoch.get_until().year() })
+					SEST::_make_generated_schedule(util::years_period{ Epoch.get_from().year(), Epoch.get_until().year() })
 				};
 
 				auto cal1 = calendar{
 					SaturdaySundayWeekend,
-					Riksbank::_make_known_schedule_1() +
-					Riksbank::_make_generated_schedule(util::years_period{ 2018y, Epoch.get_until().year() })
+					SEST::_make_known_schedule_1() +
+					SEST::_make_generated_schedule(util::years_period{ 2018y, Epoch.get_until().year() })
 				};
 
 				auto cal2 = calendar{
 					SaturdaySundayWeekend,
-					Riksbank::_make_known_schedule_2() +
-					Riksbank::_make_generated_schedule(util::years_period{ 2023y, Epoch.get_until().year() })
+					SEST::_make_known_schedule_2() +
+					SEST::_make_generated_schedule(util::years_period{ 2023y, Epoch.get_until().year() })
 				};
 
 				auto cal3 = calendar{
 					SaturdaySundayWeekend,
-					Riksbank::_make_known_schedule_3() +
-					Riksbank::_make_generated_schedule(util::years_period{ 2024y, Epoch.get_until().year() })
+					SEST::_make_known_schedule_3() +
+					SEST::_make_generated_schedule(util::years_period{ 2024y, Epoch.get_until().year() })
 				};
 
 				auto cal4 = calendar{
 					SaturdaySundayWeekend,
-					Riksbank::_make_known_schedule_4() +
-					Riksbank::_make_generated_schedule(util::years_period{ 2025y, Epoch.get_until().year() })
+					SEST::_make_known_schedule_4() +
+					SEST::_make_generated_schedule(util::years_period{ 2025y, Epoch.get_until().year() })
 				};
 
 				auto cal5 = calendar{
 					SaturdaySundayWeekend,
-					Riksbank::_make_known_schedule_5() +
-					Riksbank::_make_generated_schedule(util::years_period{ 2026y, Epoch.get_until().year() })
+					SEST::_make_known_schedule_5() +
+					SEST::_make_generated_schedule(util::years_period{ 2026y, Epoch.get_until().year() })
 				};
 
 				auto cal6 = calendar{
 					SaturdaySundayWeekend,
-					Riksbank::_make_known_schedule_6() +
-					Riksbank::_make_generated_schedule(util::years_period{ 2027y, Epoch.get_until().year() })
+					SEST::_make_known_schedule_6() +
+					SEST::_make_generated_schedule(util::years_period{ 2027y, Epoch.get_until().year() })
 				};
 
 				auto cal7 = calendar{
 					SaturdaySundayWeekend,
-					Riksbank::_make_known_schedule_7() +
-					Riksbank::_make_generated_schedule(util::years_period{ 2028y, Epoch.get_until().year() })
+					SEST::_make_known_schedule_7() +
+					SEST::_make_generated_schedule(util::years_period{ 2028y, Epoch.get_until().year() })
 				};
 
 				// the announcements (numbered in their order, 0 is before any of them, see static_data.h) - the Bankföreningen / Finance Sweden lists:

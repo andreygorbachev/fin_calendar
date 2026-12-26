@@ -56,7 +56,7 @@ namespace fin_calendar
 		namespace Norway
 		{
 
-			namespace Norges_Bank // Norges Bank's settlement days
+			namespace NOOS // Norges Bank's settlement days
 			{
 
 				// from Norges Bank, "Settlement days" (https://www.norges-bank.no/en/topics/Norges-Banks-settlement-system/Settlement-days/, edited on November 18, 2026,
@@ -397,19 +397,19 @@ namespace fin_calendar
 
 
 
-			// Norges Bank's settlement days (see Norges_Bank above), from 2012
+			// Norges Bank's settlement days (see NOOS above), from 2012
 			// (with the rules of Europe/Oslo in calendar_static-data, so a new version there would need a new version here too)
-			auto make_Norges_Bank_calendar_versions() -> _calendar_versions
+			auto make_NOOS_calendar_versions() -> _calendar_versions
 			{
 				auto cal0 = calendar{
 					SaturdaySundayWeekend,
-					Norges_Bank::_make_generated_schedule(util::years_period{ Epoch.get_from().year(), Epoch.get_until().year() })
+					NOOS::_make_generated_schedule(util::years_period{ Epoch.get_from().year(), Epoch.get_until().year() })
 				};
 
 				auto cal1 = calendar{
 					SaturdaySundayWeekend,
-					Norges_Bank::_make_known_schedule_1() +
-					Norges_Bank::_make_generated_schedule(util::years_period{ 2028y, Epoch.get_until().year() })
+					NOOS::_make_known_schedule_1() +
+					NOOS::_make_generated_schedule(util::years_period{ 2028y, Epoch.get_until().year() })
 				};
 
 				// the announcements (numbered in their order, 0 is before any of them, see static_data.h):

@@ -112,7 +112,7 @@ namespace fin_calendar
 			}
 
 
-			auto make_Sydney_calendar_versions() -> _calendar_versions
+			auto make_AUSY_calendar_versions() -> _calendar_versions
 			{
 				// a single version, as the Bank Holiday was the first Monday in August in all the years covered
 				const auto bank_holiday = calendar{

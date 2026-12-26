@@ -67,7 +67,7 @@ namespace fin_calendar
 			//
 			// the calendar is made by the rule from 1999, as no earlier edition of the schedule has been used: SARON (in the reset project) tests it, as its history
 			// (from June 30, 1999) has a fixing on each business day of this calendar and on no other day
-			auto make_SIC_calendar_versions() -> _calendar_versions
+			auto make_CHZU_calendar_versions() -> _calendar_versions
 			{
 				const auto rules = annual_holiday_storage{
 					&NewYearsDay,

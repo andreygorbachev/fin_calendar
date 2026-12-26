@@ -53,39 +53,39 @@ namespace fin_calendar
 				// a calendar which has the same days as a calendar of a place in calendar_static-data is a copy of it (with all its versions), even if it is legally different:
 				// if they ever have different days, the copy is replaced with a calendar of its own
 
-				{ "EUTA", EU::make_T2_calendar_versions() }, // TARGET
+				{ "EUTA", EU::make_EUTA_calendar_versions() }, // TARGET
 
 				{ "GBLO", gregorian::static_data::_locate_calendar_versions("Europe/London") }, // London: the same days as the bank holidays in England
 				{ "GB/MPC", UK::make_MPC_calendar_versions() }, // scheduled announcements of the Monetary Policy Committee of the Bank of England - not an FpML code
 
-				{ "CHZU", Switzerland::make_SIC_calendar_versions() }, // Zurich: the days when SIC does not clear (the public holidays and Berchtold's Day): SARON publication
+				{ "CHZU", Switzerland::make_CHZU_calendar_versions() }, // Zurich: the days when SIC does not clear (the public holidays and Berchtold's Day): SARON publication
 
 				{ "PLWA", gregorian::static_data::_locate_calendar_versions("Europe/Warsaw") }, // Warsaw: so far the same days as the public holidays in Poland (PolSTR is published on exactly these days)
 
-				{ "SEST", Sweden::make_Riksbank_calendar_versions() }, // Stockholm: the Riksbank's banking days (the public holidays, Midsummer Eve, Christmas Eve and New Year's Eve): SWESTR publication
+				{ "SEST", Sweden::make_SEST_calendar_versions() }, // Stockholm: the Riksbank's banking days (the public holidays, Midsummer Eve, Christmas Eve and New Year's Eve): SWESTR publication
 
-				{ "NOOS", Norway::make_Norges_Bank_calendar_versions() }, // Oslo: Norges Bank's settlement days (the public holidays and Christmas Eve): Nowa publication
+				{ "NOOS", Norway::make_NOOS_calendar_versions() }, // Oslo: Norges Bank's settlement days (the public holidays and Christmas Eve): Nowa publication
 
-				{ "NYFD", USA::make_FRBNY_calendar_versions() }, // Federal Reserve Bank of New York business days: EFFR and OBFR publication
-				{ "USNY", USA::make_FRBNY_calendar_versions() }, // New York City business days (e.g. SOFR swap payments): legally different, but so far the same days as NYFD (see USA.cpp) - not America/New_York, which has other holidays
-				{ "USGS", USA::make_SIFMA_calendar_versions() }, // U.S. Government Securities business days: the SIFMA recommendations
+				{ "NYFD", USA::make_NYFD_calendar_versions() }, // Federal Reserve Bank of New York business days: EFFR and OBFR publication
+				{ "USNY", USA::make_NYFD_calendar_versions() }, // New York City business days (e.g. SOFR swap payments): legally different, but so far the same days as NYFD (see USA.cpp) - not America/New_York, which has other holidays
+				{ "USGS", USA::make_USGS_calendar_versions() }, // U.S. Government Securities business days: the SIFMA recommendations
 				{ "US/SOFR", USA::make_SOFR_calendar_versions() }, // SOFR publication (and of its Index and Averages): USGS without some Good Fridays - not an FpML code
 				{ "US/NFP", USA::make_NFP_calendar_versions() }, // Employment Situation (non-farm payrolls) release dates - not an FpML code; does it need a better name than NFP?
 				// to be added later: NYSE
 
-				{ "CATO", Canada::make_IIAC_calendar_versions() }, // Toronto: the IIAC (from 2026 CFFiM) recommended closings of the domestic bond and money markets (the Toronto banking days, which CORRA follows)
+				{ "CATO", Canada::make_CATO_calendar_versions() }, // Toronto: the IIAC (from 2026 CFFiM) recommended closings of the domestic bond and money markets (the Toronto banking days, which CORRA follows)
 
-				{ "BRBD", Brazil::make_ANBIMA_calendar_versions() }, // Brazil business days: ANBIMA
+				{ "BRBD", Brazil::make_BRBD_calendar_versions() }, // Brazil business days: ANBIMA
 
-				{ "MXMC", Mexico::make_CNBV_calendar_versions() }, // Mexico City: CNBV
+				{ "MXMC", Mexico::make_MXMC_calendar_versions() }, // Mexico City: CNBV
 
-				{ "JPTO", Japan::make_BOJ_calendar_versions() }, // Tokyo: Bank of Japan business days (the national holidays and 31 December to 3 January): TONA publication
+				{ "JPTO", Japan::make_JPTO_calendar_versions() }, // Tokyo: Bank of Japan business days (the national holidays and 31 December to 3 January): TONA publication
 
 				{ "ILS-SHIR", Israel::make_SHIR_calendar_versions() }, // SHIR publication: the dates announced by the Bank of Israel (one of the few FpML codes which name a rate and not a place)
 
 				{ "ZAJO", gregorian::static_data::_locate_calendar_versions("Africa/Johannesburg") }, // Johannesburg: so far the same days as the public holidays in South Africa (ZARONIA is published on exactly these days)
 
-				{ "AUSY", Australia::make_Sydney_calendar_versions() }, // Sydney: the public holidays in New South Wales and the NSW Bank Holiday
+				{ "AUSY", Australia::make_AUSY_calendar_versions() }, // Sydney: the public holidays in New South Wales and the NSW Bank Holiday
 				{ "AUME", gregorian::static_data::_locate_calendar_versions("Australia/Melbourne") }, // Melbourne: the same days as the public holidays in Victoria
 				// (AONIA is published when banks are open in Sydney or Melbourne, so on the business days of AUSY & AUME)
 

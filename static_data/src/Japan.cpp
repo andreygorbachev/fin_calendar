@@ -60,7 +60,7 @@ namespace fin_calendar
 			// and Saturdays and Sundays; the banks' holidays (Banking Act, Article 15, and its Enforcement Order, Article 5) are the same days,
 			// so one calendar for both for now (they are in different rules, so they might need separate calendars one day);
 			// Article 4(4) lets the Bank close on other days too, announced at its offices - none from 2011, as TONA was published on every other weekday
-			auto make_BOJ_calendar_versions() -> _calendar_versions
+			auto make_JPTO_calendar_versions() -> _calendar_versions
 			{
 				const auto year_end = annual_holiday_storage{
 					&NewYearsEve,

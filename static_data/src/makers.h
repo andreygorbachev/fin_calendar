@@ -42,7 +42,7 @@ namespace fin_calendar
 		namespace EU
 		{
 
-			[[nodiscard]] auto make_T2_calendar_versions() -> _calendar_versions;
+			[[nodiscard]] auto make_EUTA_calendar_versions() -> _calendar_versions;
 
 		}
 
@@ -56,29 +56,29 @@ namespace fin_calendar
 		namespace Switzerland
 		{
 
-			[[nodiscard]] auto make_SIC_calendar_versions() -> _calendar_versions;
+			[[nodiscard]] auto make_CHZU_calendar_versions() -> _calendar_versions;
 
 		}
 
 		namespace Sweden
 		{
 
-			[[nodiscard]] auto make_Riksbank_calendar_versions() -> _calendar_versions;
+			[[nodiscard]] auto make_SEST_calendar_versions() -> _calendar_versions;
 
 		}
 
 		namespace Norway
 		{
 
-			[[nodiscard]] auto make_Norges_Bank_calendar_versions() -> _calendar_versions;
+			[[nodiscard]] auto make_NOOS_calendar_versions() -> _calendar_versions;
 
 		}
 
 		namespace USA
 		{
 
-			[[nodiscard]] auto make_FRBNY_calendar_versions() -> _calendar_versions;
-			[[nodiscard]] auto make_SIFMA_calendar_versions() -> _calendar_versions;
+			[[nodiscard]] auto make_NYFD_calendar_versions() -> _calendar_versions;
+			[[nodiscard]] auto make_USGS_calendar_versions() -> _calendar_versions;
 			[[nodiscard]] auto make_SOFR_calendar_versions() -> _calendar_versions;
 			[[nodiscard]] auto make_NFP_calendar_versions() -> _calendar_versions;
 
@@ -87,28 +87,28 @@ namespace fin_calendar
 		namespace Canada
 		{
 
-			[[nodiscard]] auto make_IIAC_calendar_versions() -> _calendar_versions;
+			[[nodiscard]] auto make_CATO_calendar_versions() -> _calendar_versions;
 
 		}
 
 		namespace Brazil
 		{
 
-			[[nodiscard]] auto make_ANBIMA_calendar_versions() -> _calendar_versions;
+			[[nodiscard]] auto make_BRBD_calendar_versions() -> _calendar_versions;
 
 		}
 
 		namespace Mexico
 		{
 
-			[[nodiscard]] auto make_CNBV_calendar_versions() -> _calendar_versions;
+			[[nodiscard]] auto make_MXMC_calendar_versions() -> _calendar_versions;
 
 		}
 
 		namespace Japan
 		{
 
-			[[nodiscard]] auto make_BOJ_calendar_versions() -> _calendar_versions;
+			[[nodiscard]] auto make_JPTO_calendar_versions() -> _calendar_versions;
 
 		}
 
@@ -122,7 +122,7 @@ namespace fin_calendar
 		namespace Australia
 		{
 
-			[[nodiscard]] auto make_Sydney_calendar_versions() -> _calendar_versions;
+			[[nodiscard]] auto make_AUSY_calendar_versions() -> _calendar_versions;
 
 		}
 

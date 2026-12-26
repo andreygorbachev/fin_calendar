@@ -1828,7 +1828,7 @@ namespace fin_calendar
 			}
 
 
-			auto make_ANBIMA_calendar_versions() -> _calendar_versions
+			auto make_BRBD_calendar_versions() -> _calendar_versions
 			{
 				auto cal0 = calendar{
 					SaturdaySundayWeekend,
