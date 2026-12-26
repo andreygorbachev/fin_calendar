@@ -69,7 +69,7 @@ namespace fin_calendar
 
 			const auto _12th_of_reference_month = reference_year_month / std::chrono::day{ 12u };
 
-			const auto _12th_of_reference_month_weekday = std::chrono::weekday{ _12th_of_reference_month }; // week Sunday to Saturday
+			const auto _12th_of_reference_month_weekday = std::chrono::weekday{ std::chrono::sys_days{ _12th_of_reference_month } }; // week Sunday to Saturday (sys_days is explicit because of an internal compiler error in MSVC 14.51 and 14.52)
 			const auto start_of_reference_period =
 				std::chrono::sys_days{ _12th_of_reference_month } -
 				std::chrono::days{ _12th_of_reference_month_weekday.c_encoding() };
