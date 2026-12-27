@@ -36,5 +36,5 @@ target_link_libraries(${PROJECT_NAME}
     calendar
   PRIVATE
     calendar_static-data
-    calendar_static-data_util
+    calendar_static-data_registry
 )
