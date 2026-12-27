@@ -39,6 +39,11 @@ namespace fin_calendar
 	namespace static_data
 	{
 
+		// testing strategy for static_data (all the tests in this folder):
+		// ToDo: import the approach to testing static data from the calendar project as soon as it is settled there
+		// (for now it is to test only the code and not the data, with a future idea of comparing the realised dates with the applicable rules -
+		// see environment.cpp and UK_test.cpp in static_data/test of calendar); until then the tests here stay as they are, including the ones which test the data
+
 		TEST(locate_calendar, GBLO)
 		{
 			// before and after the bank holiday for the State Funeral of Queen Elizabeth II was announced
