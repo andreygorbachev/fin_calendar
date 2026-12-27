@@ -75,8 +75,12 @@ namespace fin_calendar
 				// « För övrigt är alla svenska banker stängda på lördagar » (all Swedish banks are closed on Saturdays anyway);
 				// earlier editions are not on the site any more, but some are in the Wayback Machine (searched on December 24, 2026, for "bankfri" in the addresses
 				// on swedishbankers.se, the association's earlier site, and financesweden.se): 2017 and 2022 to 2026 (links at each year below);
-				// none found for 2012 to 2016 and 2018 to 2021, so those years are in the known part with the dates from the rules, commented as having no currently known source
-				// (the Wayback Machine was only partly available that day - to search again)
+				// none found for 2012 to 2016 and 2018 to 2021 (the Wayback Machine was only partly available that day - to search again)
+				//
+				// for those years the public holidays are from "Public holidays" of the member states, published for each year in the Official Journal of the European Union
+				// (C series, retrieved on December 27, 2026, links at each year below; they have errors, and Europe/Stockholm in calendar_static-data has the comparison with the law),
+				// and the eves (Påskafton, Pingstafton, Midsommarafton, Julafton and Nyårsafton), which are not in them (apart from 2020), are from the rules,
+				// with no currently known source
 				//
 				// the list also has påskafton (Easter Eve) and pingstafton (Whitsun Eve), which are not in the RIX definition, as they are always on a Saturday:
 				// we keep them, as we keep the holidays on weekend days (see substitute and add_substitutes in calendar.h), so they are in the generated part as well
@@ -126,7 +130,8 @@ namespace fin_calendar
 				}
 
 
-				// 2012: no currently known source - the dates from the rules (the same as generated)
+				// 2012: the public holidays from https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:C2012/033/07 (published on February 7, 2012);
+				// the eves - no currently known source, from the rules (the same as generated)
 				const auto _2012 = schedule::dates
 				{
 					2012y / January / 1d, // Nyårsdagen
@@ -149,7 +154,8 @@ namespace fin_calendar
 					2012y / December / 31d, // Nyårsafton
 				};
 
-				// 2013: no currently known source - the dates from the rules (the same as generated)
+				// 2013: the public holidays from https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:C2013/037/09 (published on February 9, 2013) - without Nationaldagen, which is from the rules;
+				// the eves - no currently known source, from the rules (the same as generated)
 				const auto _2013 = schedule::dates
 				{
 					2013y / January / 1d, // Nyårsdagen
@@ -172,7 +178,8 @@ namespace fin_calendar
 					2013y / December / 31d, // Nyårsafton
 				};
 
-				// 2014: no currently known source - the dates from the rules (the same as generated)
+				// 2014: the public holidays from https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:C2013/378/15 (published on December 24, 2013) - without Påskdagen, Nationaldagen and Pingstdagen, which are from the rules;
+				// the eves - no currently known source, from the rules (the same as generated)
 				const auto _2014 = schedule::dates
 				{
 					2014y / January / 1d, // Nyårsdagen
@@ -195,7 +202,8 @@ namespace fin_calendar
 					2014y / December / 31d, // Nyårsafton
 				};
 
-				// 2015: no currently known source - the dates from the rules (the same as generated)
+				// 2015: the public holidays from https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:C2014/463/05 (published on December 23, 2014);
+				// the eves - no currently known source, from the rules (the same as generated)
 				const auto _2015 = schedule::dates
 				{
 					2015y / January / 1d, // Nyårsdagen
@@ -218,7 +226,8 @@ namespace fin_calendar
 					2015y / December / 31d, // Nyårsafton
 				};
 
-				// 2016: no currently known source - the dates from the rules (the same as generated)
+				// 2016: the public holidays from https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:C2016/019/04 (published on January 20, 2016) - with Långfredagen on March 23 by mistake, so it is from the rules;
+				// the eves - no currently known source, from the rules (the same as generated)
 				const auto _2016 = schedule::dates
 				{
 					2016y / January / 1d, // Nyårsdagen
@@ -242,31 +251,33 @@ namespace fin_calendar
 				};
 
 				// "bankfria dagar 2017" (no publication date on the page; the first Wayback capture is of January 30, 2017), https://web.archive.org/web/20170130091228/http://www.swedishbankers.se/foer-bankkunder/oevriga-fraagor/bankfria-dagar-2017/
-				// (this edition lists the days on weekdays only, apart from Nyårsdagen on a Sunday: the days on a weekend in 2017 which are not in it are added below
-				// as generated, to be consistent with the other years - they have no source)
+				// (this edition lists the days on weekdays only, apart from Nyårsdagen on a Sunday: the days on a weekend in 2017 which are not in it are added below,
+				// to be consistent with the other years - the public holidays are in the Official Journal of the European Union, https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:C2017/013/03,
+				// and the eves have no source, so they are as generated)
 				const auto _2017 = schedule::dates
 				{
 					2017y / January / 1d, // Nyårsdagen
 					2017y / January / 6d, // Trettondedag jul
 					2017y / April / 14d, // Långfredagen
 					2017y / April / 15d, // Påskafton - not in the list (no source), as generated
-					2017y / April / 16d, // Påskdagen - not in the list (no source), as generated
+					2017y / April / 16d, // Påskdagen - not in the list, from the Official Journal
 					2017y / April / 17d, // Annandag påsk
 					2017y / May / 1d, // Första maj
 					2017y / May / 25d, // Kristi himmelsfärds dag
 					2017y / June / 3d, // Pingstafton - not in the list (no source), as generated
-					2017y / June / 4d, // Pingstdagen - not in the list (no source), as generated
+					2017y / June / 4d, // Pingstdagen - not in the list, from the Official Journal
 					2017y / June / 6d, // Nationaldagen
 					2017y / June / 23d, // Midsommarafton
-					2017y / June / 24d, // Midsommardagen - not in the list (no source), as generated
-					2017y / November / 4d, // Alla helgons dag - not in the list (no source), as generated
+					2017y / June / 24d, // Midsommardagen - not in the list, from the Official Journal
+					2017y / November / 4d, // Alla helgons dag - not in the list, from the Official Journal
 					2017y / December / 24d, // Julafton - not in the list (no source), as generated
 					2017y / December / 25d, // Juldagen
 					2017y / December / 26d, // Annandag jul
 					2017y / December / 31d, // Nyårsafton - not in the list (no source), as generated
 				};
 
-				// 2018: no currently known source - the dates from the rules (the same as generated)
+				// 2018: the public holidays from https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:C2018/008/06 (published on January 11, 2018);
+				// the eves - no currently known source, from the rules (the same as generated)
 				const auto _2018 = schedule::dates
 				{
 					2018y / January / 1d, // Nyårsdagen
@@ -289,7 +300,8 @@ namespace fin_calendar
 					2018y / December / 31d, // Nyårsafton
 				};
 
-				// 2019: no currently known source - the dates from the rules (the same as generated)
+				// 2019: the public holidays from https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:C2018/466/13 (published on December 28, 2018);
+				// the eves - no currently known source, from the rules (the same as generated)
 				const auto _2019 = schedule::dates
 				{
 					2019y / January / 1d, // Nyårsdagen
@@ -312,7 +324,8 @@ namespace fin_calendar
 					2019y / December / 31d, // Nyårsafton
 				};
 
-				// 2020: no currently known source - the dates from the rules (the same as generated)
+				// 2020: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:C2020/031/03 (published on January 30, 2020)
+				// (this list has all the banking holidays on weekdays, with Midsommarafton, Julafton and Nyårsafton; the days on a weekend are from the rules, with no currently known source)
 				const auto _2020 = schedule::dates
 				{
 					2020y / January / 1d, // Nyårsdagen
@@ -335,7 +348,8 @@ namespace fin_calendar
 					2020y / December / 31d, // Nyårsafton
 				};
 
-				// 2021: no currently known source - the dates from the rules (the same as generated)
+				// 2021: the public holidays from https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:C2020/451/02 (published on December 29, 2020);
+				// the eves - no currently known source, from the rules (the same as generated)
 				const auto _2021 = schedule::dates
 				{
 					2021y / January / 1d, // Nyårsdagen
@@ -497,7 +511,7 @@ namespace fin_calendar
 				};
 
 
-				// the known schedules, by announcement (see make_SEST_calendar_versions below) - from 2012, with the years with no currently known source (see above) from the rules
+				// the known schedules, by announcement (see make_SEST_calendar_versions below) - from 2012, with the days with no currently known source (see above) from the rules
 
 				static auto _make_known_schedule_1() -> schedule
 				{
