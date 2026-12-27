@@ -33,7 +33,7 @@ using namespace std::chrono;
 namespace fin_calendar
 {
 
-	TEST(quasi_coupon_dates, Test1)
+	TEST(quasi_coupon_dates, Test_1)
 	{
 	}
 

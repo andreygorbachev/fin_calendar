@@ -36,7 +36,7 @@ using namespace gregorian;
 namespace fin_calendar
 {
 
-	TEST(no_adjustment, adjust1)
+	TEST(no_adjustment, adjust_1)
 	{
 		const auto bdc = no_adjustment{};
 
@@ -47,7 +47,7 @@ namespace fin_calendar
 		EXPECT_EQ(d, bdc.adjust(d, c));
 	}
 
-	TEST(no_adjustment, adjust2)
+	TEST(no_adjustment, adjust_2)
 	{
 		const auto bdc = no_adjustment{};
 
@@ -58,7 +58,7 @@ namespace fin_calendar
 		EXPECT_EQ(d, bdc.adjust(d, c));
 	}
 
-	TEST(no_adjustment, adjust3)
+	TEST(no_adjustment, adjust_3)
 	{
 		// what if we have a calendar without any business days?
 

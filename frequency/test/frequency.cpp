@@ -33,7 +33,7 @@ using namespace std::chrono;
 namespace fin_calendar
 {
 
-	TEST(frequency, SemiAnnual1)
+	TEST(frequency, SemiAnnual_1)
 	{
 		EXPECT_EQ(2024y / August / 29d, advance(2024y / February / 29d, SemiAnnual));
 

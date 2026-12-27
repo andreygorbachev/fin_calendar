@@ -41,7 +41,7 @@ using namespace gregorian;
 namespace fin_calendar
 {
 
-	TEST(business_day_convention, make_business_day1)
+	TEST(business_day_convention, make_business_day_1)
 	{
 		const auto& cal = make_calendar_england();
 		const auto d = 2023y / January / 1d;
@@ -69,7 +69,7 @@ namespace fin_calendar
 		EXPECT_EQ(mp.adjust(d, cal), make_business_day(d, bdc, cal));
 	}
 
-	TEST(business_day_convention, make_business_day2)
+	TEST(business_day_convention, make_business_day_2)
 	{
 		const auto& cal = make_calendar_england();
 		const auto d = sys_days{ 2023y / January / 1d };

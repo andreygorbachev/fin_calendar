@@ -33,7 +33,7 @@ using namespace std::chrono;
 namespace fin_calendar
 {
 
-	TEST(thirty_E_360, fraction1)
+	TEST(thirty_E_360, fraction_1)
 	{
 		// from ISDA's 30-360-2006ISDADefs.xls
 

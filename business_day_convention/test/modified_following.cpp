@@ -37,7 +37,7 @@ using namespace gregorian;
 namespace fin_calendar
 {
 
-	TEST(modified_following, adjust1)
+	TEST(modified_following, adjust_1)
 	{
 		const auto bdc = modified_following{};
 
@@ -58,7 +58,7 @@ namespace fin_calendar
 		EXPECT_EQ(r4, bdc.adjust(d4, c));
 	}
 
-	TEST(modified_following, adjust2)
+	TEST(modified_following, adjust_2)
 	{
 		const auto bdc = modified_following{};
 
@@ -79,7 +79,7 @@ namespace fin_calendar
 		EXPECT_EQ(r4, bdc.adjust(d4, c));
 	}
 
-	TEST(modified_following, adjust3)
+	TEST(modified_following, adjust_3)
 	{
 		// what if we adjust past the end of the calendar?
 
@@ -92,7 +92,7 @@ namespace fin_calendar
 		EXPECT_EQ(r, bdc.adjust(d, c));
 	}
 
-	TEST(modified_following, adjust4)
+	TEST(modified_following, adjust_4)
 	{
 		// what if we have a calendar without any business days?
 
@@ -103,7 +103,7 @@ namespace fin_calendar
 		EXPECT_THROW(static_cast<void>(bdc.adjust(c.get_schedule().get_period().get_until(), c)), out_of_range);
 	}
 
-	TEST(modified_following, adjust5)
+	TEST(modified_following, adjust_5)
 	{
 		// what if we have a not ok date?
 

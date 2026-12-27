@@ -34,14 +34,14 @@ namespace fin_calendar
 {
 	// from "CANADIAN CONVENTIONS IN FIXED INCOME MARKETS"
 
-	TEST(actual_365_fixed, fraction1)
+	TEST(actual_365_fixed, fraction_1)
 	{
 		const auto dc = actual_365_fixed{};
 
 		EXPECT_NEAR(0.284931506849315, dc.fraction(2005y / December / 1d, 2006y / March / 15d), 1.0e-15);
 	}
 
-	TEST(actual_365_fixed, fraction2)
+	TEST(actual_365_fixed, fraction_2)
 	{
 		const auto dc = actual_365_fixed{};
 

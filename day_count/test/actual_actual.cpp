@@ -33,7 +33,7 @@ using namespace std::chrono;
 namespace fin_calendar
 {
 
-	TEST(actual_actual, fraction1)
+	TEST(actual_actual, fraction_1)
 	{
 		const auto dc = actual_actual{};
 

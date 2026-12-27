@@ -38,7 +38,7 @@ using namespace std::chrono;
 namespace fin_calendar
 {
 
-	TEST(day_count, fraction1)
+	TEST(day_count, fraction_1)
 	{
 		auto dc = day_count<>{}; // how does this work? (do we want it to work?)
 
@@ -114,7 +114,7 @@ namespace fin_calendar
 		EXPECT_EQ(1.0, fraction(2025y / April / 24d, 2025y / April / 25d, dc));
 	}*/
 
-	TEST(day_count, fraction3)
+	TEST(day_count, fraction_3)
 	{
 		auto dc = day_count<>{}; // how does this work? (do we want it to work?)
 

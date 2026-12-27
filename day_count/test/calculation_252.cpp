@@ -40,7 +40,7 @@ using namespace gregorian;
 namespace fin_calendar
 {
 
-	TEST(calculation_252, fraction1)
+	TEST(calculation_252, fraction_1)
 	{
 		const auto dc = calculation_252{ make_calendar_ANBIMA() };
 

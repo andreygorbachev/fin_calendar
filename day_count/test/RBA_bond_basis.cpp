@@ -33,7 +33,7 @@ using namespace std::chrono;
 namespace fin_calendar
 {
 
-	TEST(RBA_bond_basis, fraction1)
+	TEST(RBA_bond_basis, fraction_1)
 	{
 		const auto dc = RBA_bond_basis{};
 
