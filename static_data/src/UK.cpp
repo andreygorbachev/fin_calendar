@@ -52,6 +52,20 @@ namespace fin_calendar
 		namespace UK
 		{
 
+			// GBED (FpML: "Edinburgh, Scotland", business-center scheme 9-3) is a copy of Europe/London from calendar_static-data (see makers.cpp), not of Europe/Edinburgh:
+			// this is our best guess, as no source which says which days GBED follows has been found (a bug report with a source would be welcome)
+			// - the bank holidays in Scotland (Europe/Edinburgh) are not days when banks must close: "It does not require banks (or any other employer) to close on bank holidays"
+			//   (explanatory notes to the St Andrew's Day Bank Holiday (Scotland) Act 2007, paragraph 5, about the Banking and Financial Dealings Act 1971,
+			//   https://www.legislation.gov.uk/asp/2007/2/notes)
+			// - from Easter 1996 the Scottish clearing banks close on the same days as the banks in England and Wales (e.g. on Easter Monday and on the last Monday in August,
+			//   not the first): "The days on which banks decide to close or open is a matter for them" (written answer, House of Commons, 16 April 1996,
+			//   https://api.parliament.uk/historic-hansard/written-answers/1996/apr/16/banking-and-financial-dealings-act-1971)
+			// - "Banks in Scotland do not always close on Scottish bank holidays. For business reasons, Scottish banks tend to close on the same day as those in England and Wales."
+			//   (https://www.gov.scot/publications/bank-holidays/pages/current-year/, retrieved on December 27, 2026)
+			// - sterling payments settle through the Bank of England's RTGS and CHAPS, which follow the bank holidays in England for the whole of the UK
+			// the least certain days are 2 January and St Andrew's Day, the bank holidays in Scotland only: here they are business days (secondary sources disagree on 2 January)
+			// if a source shows that GBED has different days, it will get a calendar of its own (with Europe/London as a base) from then
+
 			// GB/MPC (this is not an FpML code, see static_data.h): the days of the scheduled MPC announcements on Bank Rate (the schedule holds the days without an announcement)
 			// only scheduled announcements are included (as used by futures and swaps), not unscheduled ones (e.g. the Bank Rate cuts announced on 11 and 19 March 2020)
 			// these are the dates of the announcements, while e.g. the MPC Dated SONIA futures of ICE run from one "MPC Policy Rate Effective Date" to the next

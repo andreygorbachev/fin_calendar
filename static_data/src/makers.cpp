@@ -56,6 +56,7 @@ namespace fin_calendar
 				{ "EUTA", EU::make_EUTA_calendar_versions() }, // TARGET
 
 				{ "GBLO", gregorian::static_data::_locate_calendar_versions("Europe/London") }, // London: the same days as the bank holidays in England
+				{ "GBED", gregorian::static_data::_locate_calendar_versions("Europe/London") }, // Edinburgh: our best guess is the same days as the bank holidays in England, not those in Scotland (see UK.cpp)
 				{ "GB/MPC", UK::make_MPC_calendar_versions() }, // scheduled announcements of the Monetary Policy Committee of the Bank of England - not an FpML code
 
 				{ "CHZU", Switzerland::make_CHZU_calendar_versions() }, // Zurich: the days when SIC does not clear (the public holidays and Berchtold's Day): SARON publication

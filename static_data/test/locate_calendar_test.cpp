@@ -57,6 +57,27 @@ namespace fin_calendar
 			EXPECT_FALSE(locate_calendar("GBLO", 2022y / September / 10d).is_business_day(2022y / September / 19d));
 		}
 
+		TEST(locate_calendar, GBED)
+		{
+			// before and after the bank holiday for the State Funeral of Queen Elizabeth II was announced
+			for (const auto& as_of_date : { 2022y / September / 9d, 2022y / September / 10d })
+				EXPECT_EQ(
+					gregorian::static_data::locate_calendar("Europe/London", as_of_date),
+					locate_calendar("GBED", as_of_date)
+				);
+
+			// not the bank holidays in Scotland
+			const auto as_of_date = 2026y / December / 27d;
+			const auto& GBED = locate_calendar("GBED", as_of_date);
+			const auto& Edinburgh = gregorian::static_data::locate_calendar("Europe/Edinburgh", as_of_date);
+
+			EXPECT_TRUE(GBED.is_business_day(2026y / January / 2d)); // 2 January
+			EXPECT_FALSE(Edinburgh.is_business_day(2026y / January / 2d));
+
+			EXPECT_FALSE(GBED.is_business_day(2026y / April / 6d)); // Easter Monday
+			EXPECT_TRUE(Edinburgh.is_business_day(2026y / April / 6d));
+		}
+
 		TEST(locate_calendar, copies)
 		{
 			const auto as_of_date = 2026y / December / 25d;
