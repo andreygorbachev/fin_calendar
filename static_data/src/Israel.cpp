@@ -45,7 +45,7 @@ namespace fin_calendar
 	namespace static_data
 	{
 
-		using gregorian::static_data::_make_known_schedule;
+		using gregorian::static_data::_registry::make_known_schedule;
 
 
 		namespace Israel
@@ -176,7 +176,7 @@ namespace fin_calendar
 
 			static auto _make_known_schedule_0() -> schedule
 			{
-				return _make_known_schedule({
+				return make_known_schedule({
 					_2022, _2023, _2024, _2025, _2026, _2027,
 				});
 			}
@@ -186,7 +186,7 @@ namespace fin_calendar
 			// (so it is not a calendar of a place, and FpML has a code of its own for it: https://www.fpml.org/ticket/1374/)
 			//
 			// from https://www.boi.org.il/media/egfjmggc/dates-when-shir-will-not-be-published.pdf
-			auto make_SHIR_calendar_versions() -> _calendar_versions
+			auto make_SHIR_calendar_versions() -> calendar_versions
 			{
 				auto cal0 = calendar{
 					SaturdaySundayWeekend,

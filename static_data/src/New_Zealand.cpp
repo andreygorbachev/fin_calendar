@@ -48,7 +48,7 @@ namespace fin_calendar
 	namespace static_data
 	{
 
-		using gregorian::static_data::_make_known_schedule;
+		using gregorian::static_data::_registry::make_known_schedule;
 		using gregorian::static_data::Epoch;
 
 
@@ -61,11 +61,11 @@ namespace fin_calendar
 			// at the moment its non-business days are the national public holidays (the regional anniversary days are business days),
 			// so it is a copy of Pacific/New_Zealand in calendar_static-data - but only from the day the NZFMA adopted it, as there was no such convention before
 			// (a "New Zealand Business Day" can also be changed by a Market Notice of the NZFMA - if there is one, this calendar will need its own dates)
-			auto make_NZBD_calendar_versions() -> _calendar_versions
+			auto make_NZBD_calendar_versions() -> calendar_versions
 			{
 				constexpr auto adopted = 2025y / April / 28d;
 
-				auto result = _calendar_versions{
+				auto result = calendar_versions{
 					{ adopted, gregorian::static_data::locate_calendar("Pacific/New_Zealand", adopted) }
 				};
 				for (const auto& [date, cal] : gregorian::static_data::_locate_calendar_versions("Pacific/New_Zealand"))
@@ -1025,7 +1025,7 @@ namespace fin_calendar
 
 				static auto _make_known_schedule_0() -> schedule // before Queen Elizabeth II Memorial Day
 				{
-					return _make_known_schedule({
+					return make_known_schedule({
 						_1999,
 						_2000, _2001, _2002, _2003, _2004, _2005, _2006, _2007, _2008, _2009,
 						_2010, _2011, _2012, _2013, _2014, _2015, _2016, _2017, _2018, _2019,
@@ -1038,7 +1038,7 @@ namespace fin_calendar
 
 				static auto _make_known_schedule_1() -> schedule // after Queen Elizabeth II Memorial Day
 				{
-					return _make_known_schedule({
+					return make_known_schedule({
 						_1999,
 						_2000, _2001, _2002, _2003, _2004, _2005, _2006, _2007, _2008, _2009,
 						_2010, _2011, _2012, _2013, _2014, _2015, _2016, _2017, _2018, _2019,
@@ -1051,7 +1051,7 @@ namespace fin_calendar
 
 				static auto _make_known_schedule_2() -> schedule // after the New Zealand Business Day
 				{
-					return _make_known_schedule({
+					return make_known_schedule({
 						_1999,
 						_2000, _2001, _2002, _2003, _2004, _2005, _2006, _2007, _2008, _2009,
 						_2010, _2011, _2012, _2013, _2014, _2015, _2016, _2017, _2018, _2019,
@@ -1091,7 +1091,7 @@ namespace fin_calendar
 			}
 
 
-			auto make_OCR_calendar_versions() -> _calendar_versions
+			auto make_OCR_calendar_versions() -> calendar_versions
 			{
 				auto cal0 = calendar{
 					SaturdaySundayWeekend,

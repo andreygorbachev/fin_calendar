@@ -348,10 +348,10 @@ namespace fin_calendar
 
 			// from https://www.bankofengland.co.uk/monetary-policy/upcoming-mpc-dates
 			// (does not correspond to Epoch)
-			auto make_MPC_calendar_versions() -> _calendar_versions
+			auto make_MPC_calendar_versions() -> calendar_versions
 			{
 				// a confirmation without a change is still listed (it is a decision of the maintainers),
-				// the registry removes the versions equal to the previous one (see _remove_duplicate_versions)
+				// the registry removes the versions equal to the previous one (see remove_duplicate_versions)
 
 				return {
 					// 21 September 2011 "Monetary Policy Committee Dates for 2012 and Provisional Dates for 2013" (news/2011/september/mpc-dates-for-2012-and-provisional-dates-for-2013),

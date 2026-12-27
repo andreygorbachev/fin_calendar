@@ -49,7 +49,7 @@ namespace fin_calendar
 	namespace static_data
 	{
 
-		using gregorian::static_data::_make_known_schedule;
+		using gregorian::static_data::_registry::make_known_schedule;
 		using gregorian::static_data::Epoch;
 
 
@@ -1756,7 +1756,7 @@ namespace fin_calendar
 
 			static auto _make_known_schedule_0() -> schedule // before Dia Nacional de Zumbi e da Consciência Negra
 			{
-				return _make_known_schedule({
+				return make_known_schedule({
 					_2000, _2001, _2002, _2003, _2004, _2005, _2006, _2007, _2008, _2009,
 					_2010, _2011, _2012, _2013, _2014, _2015, _2016, _2017, _2018, _2019,
 					_2020, _2021, _2022, _2023,
@@ -1765,7 +1765,7 @@ namespace fin_calendar
 
 			static auto _make_known_schedule_1() -> schedule // after Dia Nacional de Zumbi e da Consciência Negra
 			{
-				return _make_known_schedule({
+				return make_known_schedule({
 					_2000, _2001, _2002, _2003, _2004, _2005, _2006, _2007, _2008, _2009,
 					_2010, _2011, _2012, _2013, _2014, _2015, _2016, _2017, _2018, _2019,
 					_2020, _2021, _2022, _2023, _2024, _2025, _2026, _2027, _2028, _2029,
@@ -1828,7 +1828,7 @@ namespace fin_calendar
 			}
 
 
-			auto make_BRBD_calendar_versions() -> _calendar_versions
+			auto make_BRBD_calendar_versions() -> calendar_versions
 			{
 				auto cal0 = calendar{
 					SaturdaySundayWeekend,

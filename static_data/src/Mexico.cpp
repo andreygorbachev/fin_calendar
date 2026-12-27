@@ -50,7 +50,7 @@ namespace fin_calendar
 	namespace static_data
 	{
 
-		using gregorian::static_data::_make_known_schedule;
+		using gregorian::static_data::_registry::make_known_schedule;
 		using gregorian::static_data::cyclical_holiday;
 		using gregorian::static_data::Epoch;
 
@@ -477,7 +477,7 @@ namespace fin_calendar
 
 			static auto _make_known_schedule_0() -> schedule
 			{
-				return _make_known_schedule({
+				return make_known_schedule({
 					_2006, _2007, _2008, _2009,
 					_2010, _2011, _2012, _2013, _2014, _2015, _2016, _2017, _2018, _2019,
 					_2020, _2021, _2022, _2023, _2024, _2025, _2026, _2027,
@@ -509,7 +509,7 @@ namespace fin_calendar
 
 
 			// from https://www.gob.mx/cnbv/acciones-y-programas/calendario-cnbv
-			auto make_MXMC_calendar_versions() -> _calendar_versions
+			auto make_MXMC_calendar_versions() -> calendar_versions
 			{
 				auto cal0 = calendar{
 					SaturdaySundayWeekend,

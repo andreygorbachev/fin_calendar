@@ -40,12 +40,12 @@ namespace fin_calendar
 	namespace static_data
 	{
 
-		using gregorian::static_data::_calendar_registry;
+		using gregorian::static_data::_registry::calendar_registry;
 
 
-		static auto _make_calendar_registry() -> _calendar_registry
+		static auto _make_calendar_registry() -> calendar_registry
 		{
-			auto registry = _calendar_registry{
+			auto registry = calendar_registry{
 				// the names are FpML business center codes (https://www.fpml.org/coding-scheme/business-center);
 				// FpML only names most of them (e.g. a city), so which days a calendar follows is our choice, see the comments here and in the .cpp file of each country
 				// (a name with a '/' is not an FpML code, but our own name, see static_data.h)
@@ -96,12 +96,12 @@ namespace fin_calendar
 			};
 
 			for (auto& [business_center, versions] : registry)
-				gregorian::static_data::_remove_duplicate_versions(versions);
+				gregorian::static_data::_registry::remove_duplicate_versions(versions);
 
 			return registry;
 		}
 
-		static auto _get_calendar_registry() -> const _calendar_registry&
+		static auto _get_calendar_registry() -> const calendar_registry&
 		{
 			static const auto registry = _make_calendar_registry();
 			return registry;
@@ -110,7 +110,7 @@ namespace fin_calendar
 
 		auto locate_calendar(string_view business_center, year_month_day as_of_date) -> const gregorian::calendar&
 		{
-			return gregorian::static_data::_locate_calendar(_get_calendar_registry(), business_center, as_of_date);
+			return gregorian::static_data::_registry::locate_calendar(_get_calendar_registry(), business_center, as_of_date);
 		}
 
 	}

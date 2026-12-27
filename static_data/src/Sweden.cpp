@@ -49,7 +49,7 @@ namespace fin_calendar
 	namespace static_data
 	{
 
-		using gregorian::static_data::_make_known_schedule;
+		using gregorian::static_data::_registry::make_known_schedule;
 		using gregorian::static_data::Epoch;
 
 
@@ -501,49 +501,49 @@ namespace fin_calendar
 
 				static auto _make_known_schedule_1() -> schedule
 				{
-					return _make_known_schedule({
+					return make_known_schedule({
 						_2012, _2013, _2014, _2015, _2016, _2017,
 					});
 				}
 
 				static auto _make_known_schedule_2() -> schedule
 				{
-					return _make_known_schedule({
+					return make_known_schedule({
 						_2012, _2013, _2014, _2015, _2016, _2017, _2018, _2019, _2020, _2021, _2022,
 					});
 				}
 
 				static auto _make_known_schedule_3() -> schedule
 				{
-					return _make_known_schedule({
+					return make_known_schedule({
 						_2012, _2013, _2014, _2015, _2016, _2017, _2018, _2019, _2020, _2021, _2022, _2023,
 					});
 				}
 
 				static auto _make_known_schedule_4() -> schedule
 				{
-					return _make_known_schedule({
+					return make_known_schedule({
 						_2012, _2013, _2014, _2015, _2016, _2017, _2018, _2019, _2020, _2021, _2022, _2023, _2024,
 					});
 				}
 
 				static auto _make_known_schedule_5() -> schedule
 				{
-					return _make_known_schedule({
+					return make_known_schedule({
 						_2012, _2013, _2014, _2015, _2016, _2017, _2018, _2019, _2020, _2021, _2022, _2023, _2024, _2025,
 					});
 				}
 
 				static auto _make_known_schedule_6() -> schedule
 				{
-					return _make_known_schedule({
+					return make_known_schedule({
 						_2012, _2013, _2014, _2015, _2016, _2017, _2018, _2019, _2020, _2021, _2022, _2023, _2024, _2025, _2026,
 					});
 				}
 
 				static auto _make_known_schedule_7() -> schedule
 				{
-					return _make_known_schedule({
+					return make_known_schedule({
 						_2012, _2013, _2014, _2015, _2016, _2017, _2018, _2019, _2020, _2021, _2022, _2023, _2024, _2025, _2026, _2027,
 					});
 				}
@@ -554,7 +554,7 @@ namespace fin_calendar
 
 			// the Riksbank's banking days (see SEST above), from 2012
 			// (with the rules of Europe/Stockholm in calendar_static-data, so a new version there would need a new version here too)
-			auto make_SEST_calendar_versions() -> _calendar_versions
+			auto make_SEST_calendar_versions() -> calendar_versions
 			{
 				auto cal0 = calendar{
 					SaturdaySundayWeekend,

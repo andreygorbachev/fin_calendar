@@ -112,7 +112,7 @@ namespace fin_calendar
 			}
 
 
-			auto make_AUSY_calendar_versions() -> _calendar_versions
+			auto make_AUSY_calendar_versions() -> calendar_versions
 			{
 				// a single version, as the Bank Holiday was the first Monday in August in all the years covered
 				const auto bank_holiday = calendar{
@@ -121,7 +121,7 @@ namespace fin_calendar
 					NSW_Bank_Holiday::_make_generated_schedule_0()
 				};
 
-				auto result = _calendar_versions{};
+				auto result = calendar_versions{};
 				for (const auto& [date, cal] : gregorian::static_data::_locate_calendar_versions("Australia/Sydney"))
 					result.emplace(date, cal | bank_holiday);
 

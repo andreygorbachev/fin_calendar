@@ -49,7 +49,7 @@ namespace fin_calendar
 	namespace static_data
 	{
 
-		using gregorian::static_data::_make_known_schedule;
+		using gregorian::static_data::_registry::make_known_schedule;
 		using gregorian::static_data::Epoch;
 
 
@@ -368,7 +368,7 @@ namespace fin_calendar
 
 				static auto _make_known_schedule_0() -> schedule // before National Day for Truth and Reconciliation
 				{
-					return _make_known_schedule({
+					return make_known_schedule({
 						_2012, _2013, _2014, _2015, _2016, _2017, _2018, _2019,
 						_2020, _2021a,
 					}); // 2022 to 2026 are not here, as their lists are by the new rule
@@ -376,7 +376,7 @@ namespace fin_calendar
 
 				static auto _make_known_schedule_1() -> schedule // after National Day for Truth and Reconciliation
 				{
-					return _make_known_schedule({
+					return make_known_schedule({
 						_2012, _2013, _2014, _2015, _2016, _2017, _2018, _2019,
 						_2020, _2021b, _2022, _2023, _2024, _2025, _2026,
 					});
@@ -432,7 +432,7 @@ namespace fin_calendar
 
 
 			// the IIAC (from 2026 CFFiM) recommended closings of the domestic bond and money markets (see CATO above), from 2012
-			auto make_CATO_calendar_versions() -> _calendar_versions
+			auto make_CATO_calendar_versions() -> calendar_versions
 			{
 				auto cal0 = calendar{
 					SaturdaySundayWeekend,

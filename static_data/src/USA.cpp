@@ -51,7 +51,7 @@ namespace fin_calendar
 	namespace static_data
 	{
 
-		using gregorian::static_data::_make_known_schedule;
+		using gregorian::static_data::_registry::make_known_schedule;
 		using gregorian::static_data::Epoch;
 
 
@@ -622,7 +622,7 @@ namespace fin_calendar
 
 				static auto _make_known_schedule_0() -> schedule // before Juneteenth
 				{
-					return _make_known_schedule({
+					return make_known_schedule({
 						_2000, _2001, _2002, _2003, _2004, _2005, _2006, _2007, _2008, _2009,
 						_2010, _2011, _2012, _2013, _2014, _2015, _2016, _2017, _2018, _2019,
 						_2020,
@@ -631,7 +631,7 @@ namespace fin_calendar
 
 				static auto _make_known_schedule_1() -> schedule // after Juneteenth
 				{
-					return _make_known_schedule({
+					return make_known_schedule({
 						_2000, _2001, _2002, _2003, _2004, _2005, _2006, _2007, _2008, _2009,
 						_2010, _2011, _2012, _2013, _2014, _2015, _2016, _2017, _2018, _2019,
 						_2020, _2021, _2022, _2023, _2024, _2025, _2026, _2027, _2028, _2029,
@@ -1176,35 +1176,35 @@ namespace fin_calendar
 
 				static auto _make_known_schedule_0() -> schedule // before the announcements
 				{
-					return _make_known_schedule({
+					return make_known_schedule({
 						_2012a,
 					});
 				}
 
 				static auto _make_known_schedule_1() -> schedule // after Hurricane Sandy
 				{
-					return _make_known_schedule({
+					return make_known_schedule({
 						_2012b, _2013, _2014, _2015b, _2016, _2017, _2018a,
 					}); // _2015b, as before SIFMA published its 2015 recommendations it is the same as the rules give (see _2015b)
 				}
 
 				static auto _make_known_schedule_2() -> schedule // after the first 2015 recommendations
 				{
-					return _make_known_schedule({
+					return make_known_schedule({
 						_2012b, _2013, _2014, _2015a, _2016, _2017, _2018a,
 					});
 				}
 
 				static auto _make_known_schedule_3() -> schedule // after the changed 2015 recommendations
 				{
-					return _make_known_schedule({
+					return make_known_schedule({
 						_2012b, _2013, _2014, _2015b, _2016, _2017, _2018a,
 					}); // the same as 1
 				}
 
 				static auto _make_known_schedule_4() -> schedule // after the National Day of Mourning for President George H.W. Bush
 				{
-					return _make_known_schedule({
+					return make_known_schedule({
 						_2012b, _2013, _2014, _2015b, _2016, _2017, _2018b, _2019,
 						_2020, _2021, _2022a,
 					});
@@ -1212,7 +1212,7 @@ namespace fin_calendar
 
 				static auto _make_known_schedule_5() -> schedule // after Juneteenth
 				{
-					return _make_known_schedule({
+					return make_known_schedule({
 						_2012b, _2013, _2014, _2015b, _2016, _2017, _2018b, _2019,
 						_2020, _2021, _2022b, _2023, _2024, _2025, _2026, _2027, _2028,
 					});
@@ -1400,21 +1400,21 @@ namespace fin_calendar
 
 				static auto _make_known_schedule_0() -> schedule // before the announcements
 				{
-					return _make_known_schedule({
+					return make_known_schedule({
 						_2012a,
 					});
 				}
 
 				static auto _make_known_schedule_1() -> schedule // after Hurricane Sandy
 				{
-					return _make_known_schedule({
+					return make_known_schedule({
 						_2012b, _2013, _2014, _2015, _2016, _2017, _2018a,
 					});
 				}
 
 				static auto _make_known_schedule_2() -> schedule // after the National Day of Mourning for President George H.W. Bush
 				{
-					return _make_known_schedule({
+					return make_known_schedule({
 						_2012b, _2013, _2014, _2015, _2016, _2017, _2018b, _2019,
 						_2020, _2021, _2022a,
 					});
@@ -1422,7 +1422,7 @@ namespace fin_calendar
 
 				static auto _make_known_schedule_3() -> schedule // after Juneteenth
 				{
-					return _make_known_schedule({
+					return make_known_schedule({
 						_2012b, _2013, _2014, _2015, _2016, _2017, _2018b, _2019,
 						_2020, _2021, _2022b, _2023, _2024, _2025, _2026, _2027, _2028,
 					});
@@ -1817,28 +1817,28 @@ namespace fin_calendar
 
 				static auto _make_known_schedule_0() -> schedule // before the announcements
 				{
-					return _make_known_schedule({
+					return make_known_schedule({
 						_2012,
 					});
 				}
 
 				static auto _make_known_schedule_1() -> schedule // after the October 2013 government shutdown started, the publication is suspended
 				{
-					return _make_known_schedule({
+					return make_known_schedule({
 						_2012, _2013b,
 					});
 				}
 
 				static auto _make_known_schedule_2() -> schedule // after it ended
 				{
-					return _make_known_schedule({
+					return make_known_schedule({
 						_2012, _2013c,
 					});
 				}
 
 				static auto _make_known_schedule_3() -> schedule // after the October 2025 government shutdown started, the publication is suspended
 				{
-					return _make_known_schedule({
+					return make_known_schedule({
 						_2012, _2013c, _2014, _2015, _2016, _2017, _2018, _2019,
 						_2020, _2021, _2022, _2023, _2024, _2025b,
 					});
@@ -1846,7 +1846,7 @@ namespace fin_calendar
 
 				static auto _make_known_schedule_4() -> schedule // after the September 2025 release was rescheduled
 				{
-					return _make_known_schedule({
+					return make_known_schedule({
 						_2012, _2013c, _2014, _2015, _2016, _2017, _2018, _2019,
 						_2020, _2021, _2022, _2023, _2024, _2025c, _2026a,
 					});
@@ -1854,7 +1854,7 @@ namespace fin_calendar
 
 				static auto _make_known_schedule_5() -> schedule // after the October and November 2025 releases were rescheduled
 				{
-					return _make_known_schedule({
+					return make_known_schedule({
 						_2012, _2013c, _2014, _2015, _2016, _2017, _2018, _2019,
 						_2020, _2021, _2022, _2023, _2024, _2025d, _2026a,
 					});
@@ -1862,7 +1862,7 @@ namespace fin_calendar
 
 				static auto _make_known_schedule_6() -> schedule // after the 2026 government shutdown started, the publication is suspended
 				{
-					return _make_known_schedule({
+					return make_known_schedule({
 						_2012, _2013c, _2014, _2015, _2016, _2017, _2018, _2019,
 						_2020, _2021, _2022, _2023, _2024, _2025d, _2026b,
 					});
@@ -1870,7 +1870,7 @@ namespace fin_calendar
 
 				static auto _make_known_schedule_7() -> schedule // after it ended
 				{
-					return _make_known_schedule({
+					return make_known_schedule({
 						_2012, _2013c, _2014, _2015, _2016, _2017, _2018, _2019,
 						_2020, _2021, _2022, _2023, _2024, _2025d, _2026c, _2027,
 					});
@@ -1898,7 +1898,7 @@ namespace fin_calendar
 			}
 
 
-			auto make_NYFD_calendar_versions() -> _calendar_versions
+			auto make_NYFD_calendar_versions() -> calendar_versions
 			{
 				auto cal0 = calendar{
 					SaturdaySundayWeekend,
@@ -1939,7 +1939,7 @@ namespace fin_calendar
 			//
 			// is it the same as US Government Securities?
 			// also has something for UK and Japan (US securities trading in UK and Japan)
-			auto make_USGS_calendar_versions() -> _calendar_versions
+			auto make_USGS_calendar_versions() -> calendar_versions
 			{
 				auto cal0 = calendar{
 					SaturdaySundayWeekend,
@@ -2039,7 +2039,7 @@ namespace fin_calendar
 			// Start Date : February 1998
 			// Details : Because a 3.5 - year history(2014–2018) wasn't enough for risk managers to stress-test their models or calculate backward-looking fallback spreads over long horizons, the Fed separately released a much longer historical proxy series.
 			// This data goes back to February 1998 and is based on a morning survey of primary dealers' overnight Treasury general collateral repo borrowing activity conducted by the Fed's Open Market Trading Desk. 
-			auto make_SOFR_calendar_versions() -> _calendar_versions
+			auto make_SOFR_calendar_versions() -> calendar_versions
 			{
 				auto cal0 = calendar{
 					SaturdaySundayWeekend,
@@ -2100,7 +2100,7 @@ namespace fin_calendar
 
 			// US/NFP: the days on which the Employment Situation (non-farm payrolls, NFP) is released (this is not an FpML code, see static_data.h),
 			// so a "business day" of this calendar is a release date
-			auto make_NFP_calendar_versions() -> _calendar_versions // use it for SIFMA forecasting?
+			auto make_NFP_calendar_versions() -> calendar_versions // use it for SIFMA forecasting?
 			{
 				// history starts at the beginning of Epoch (2012), it could be extended further back later on:
 				// actual release dates are available from 1994 (https://www.bls.gov/bls/news-release/empsit.htm)
