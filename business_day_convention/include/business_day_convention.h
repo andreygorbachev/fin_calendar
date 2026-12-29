@@ -47,7 +47,7 @@ namespace fin_calendar
 	>;
 
 
-	[[nodiscard]] inline auto make_business_day(
+	[[nodiscard]] inline auto adjust(
 		const std::chrono::year_month_day& ymd,
 		const business_day_convention& bdc,
 		const gregorian::calendar& cal
@@ -63,7 +63,7 @@ namespace fin_calendar
 	}
 
 	template<gregorian::util::sys_days_like T>
-	[[nodiscard]] auto make_business_day(
+	[[nodiscard]] auto adjust(
 		const T& sd,
 		const business_day_convention& bdc,
 		const gregorian::calendar& cal

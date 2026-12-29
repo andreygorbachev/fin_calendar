@@ -41,7 +41,7 @@ using namespace gregorian;
 namespace fin_calendar
 {
 
-	TEST(business_day_convention, make_business_day_1)
+	TEST(business_day_convention, adjust_1)
 	{
 		const auto& cal = make_calendar_england();
 		const auto d = 2023y / January / 1d;
@@ -50,26 +50,26 @@ namespace fin_calendar
 
 		const auto na = no_adjustment{};
 		bdc = na;
-		EXPECT_EQ(na.adjust(d, cal), make_business_day(d, bdc, cal));
+		EXPECT_EQ(na.adjust(d, cal), adjust(d, bdc, cal));
 
 		const auto f = following{};
 		bdc = f;
-		EXPECT_EQ(f.adjust(d, cal), make_business_day(d, bdc, cal));
+		EXPECT_EQ(f.adjust(d, cal), adjust(d, bdc, cal));
 
 		const auto mf = modified_following{};
 		bdc = mf;
-		EXPECT_EQ(mf.adjust(d, cal), make_business_day(d, bdc, cal));
+		EXPECT_EQ(mf.adjust(d, cal), adjust(d, bdc, cal));
 
 		const auto p = preceding{};
 		bdc = p;
-		EXPECT_EQ(p.adjust(d, cal), make_business_day(d, bdc, cal));
+		EXPECT_EQ(p.adjust(d, cal), adjust(d, bdc, cal));
 
 		const auto mp = modified_preceding{};
 		bdc = mp;
-		EXPECT_EQ(mp.adjust(d, cal), make_business_day(d, bdc, cal));
+		EXPECT_EQ(mp.adjust(d, cal), adjust(d, bdc, cal));
 	}
 
-	TEST(business_day_convention, make_business_day_2)
+	TEST(business_day_convention, adjust_2)
 	{
 		const auto& cal = make_calendar_england();
 		const auto d = sys_days{ 2023y / January / 1d };
@@ -78,31 +78,31 @@ namespace fin_calendar
 
 		const auto na = no_adjustment{};
 		bdc = na;
-		EXPECT_EQ(na.adjust(d, cal), make_business_day(d, bdc, cal));
+		EXPECT_EQ(na.adjust(d, cal), adjust(d, bdc, cal));
 
 		const auto f = following{};
 		bdc = f;
-		EXPECT_EQ(f.adjust(d, cal), make_business_day(d, bdc, cal));
+		EXPECT_EQ(f.adjust(d, cal), adjust(d, bdc, cal));
 
 		const auto mf = modified_following{};
 		bdc = mf;
-		EXPECT_EQ(mf.adjust(d, cal), make_business_day(d, bdc, cal));
+		EXPECT_EQ(mf.adjust(d, cal), adjust(d, bdc, cal));
 
 		const auto p = preceding{};
 		bdc = p;
-		EXPECT_EQ(p.adjust(d, cal), make_business_day(d, bdc, cal));
+		EXPECT_EQ(p.adjust(d, cal), adjust(d, bdc, cal));
 
 		const auto mp = modified_preceding{};
 		bdc = mp;
-		EXPECT_EQ(mp.adjust(d, cal), make_business_day(d, bdc, cal));
+		EXPECT_EQ(mp.adjust(d, cal), adjust(d, bdc, cal));
 	}
 
-	TEST(business_day_convention, make_business_day_3) // the types which convert to year_month_day or sys_days
+	TEST(business_day_convention, adjust_3) // the types which convert to year_month_day or sys_days
 	{
 		const auto& cal = make_calendar_england();
 
-		EXPECT_EQ(2023y / April / 28d, make_business_day(2023y / April / last, modified_following{}, cal)); // a Sunday
-		EXPECT_EQ(sys_days{ 2023y / May / 2d }, make_business_day(2023y / May / Monday[1], modified_following{}, cal)); // a holiday
+		EXPECT_EQ(2023y / April / 28d, adjust(2023y / April / last, modified_following{}, cal)); // a Sunday
+		EXPECT_EQ(sys_days{ 2023y / May / 2d }, adjust(2023y / May / Monday[1], modified_following{}, cal)); // a holiday
 	}
 
 }
