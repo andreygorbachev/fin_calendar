@@ -25,7 +25,7 @@
 #include <chrono>
 
 #include <calendar.h>
-#include <business_day_adjusters.h>
+#include <business_day.h>
 
 
 namespace fin_calendar
@@ -55,7 +55,7 @@ namespace fin_calendar
 		const gregorian::calendar& cal
 	) const -> std::chrono::year_month_day
 	{
-		return gregorian::Preceding.adjust(ymd, cal);
+		return gregorian::business_day_on_or_before(ymd, &cal);
 	}
 
 	[[nodiscard]] inline auto preceding::adjust(
@@ -63,7 +63,7 @@ namespace fin_calendar
 		const gregorian::calendar& cal
 	) const -> std::chrono::sys_days
 	{
-		return gregorian::Preceding.adjust(sd, cal);
+		return std::chrono::sys_days{ gregorian::business_day_on_or_before(sd, &cal) };
 	}
 
 }

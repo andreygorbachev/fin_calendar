@@ -95,7 +95,8 @@ namespace fin_calendar
 
 		const auto& c = make_calendar_england();
 
-		// ToDo
+		EXPECT_THROW(static_cast<void>(bdc.adjust(2026y / June / 31d, c)), domain_error);
+		EXPECT_THROW(static_cast<void>(bdc.adjust(2026y / February / 29d, c)), domain_error);
 	}
 
 }

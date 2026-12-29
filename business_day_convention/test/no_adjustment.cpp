@@ -25,6 +25,7 @@
 #include <gtest/gtest.h>
 
 #include <chrono>
+#include <stdexcept>
 
 #include "setup.h"
 
@@ -67,6 +68,18 @@ namespace fin_calendar
 		const auto& c = make_calendar_england();
 
 		// ToDo
+	}
+
+	TEST(no_adjustment, adjust_4)
+	{
+		// what if we have a not ok date?
+
+		const auto bdc = no_adjustment{};
+
+		const auto& c = make_calendar_england();
+
+		EXPECT_THROW(static_cast<void>(bdc.adjust(2026y / June / 31d, c)), domain_error);
+		EXPECT_THROW(static_cast<void>(bdc.adjust(2026y / February / 29d, c)), domain_error);
 	}
 
 }

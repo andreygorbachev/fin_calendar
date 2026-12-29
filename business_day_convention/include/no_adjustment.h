@@ -23,9 +23,9 @@
 #pragma once
 
 #include <chrono>
+#include <stdexcept>
 
 #include <calendar.h>
-#include <business_day_adjusters.h>
 
 
 namespace fin_calendar
@@ -52,18 +52,21 @@ namespace fin_calendar
 
 	[[nodiscard]] inline auto no_adjustment::adjust(
 		const std::chrono::year_month_day& ymd,
-		const gregorian::calendar& cal
+		const gregorian::calendar&
 	) const /*noexcept*/ -> std::chrono::year_month_day
 	{
-		return gregorian::NoAdjustment.adjust(ymd, cal);
+		if (!ymd.ok()) // as the other conventions do
+			throw std::domain_error{ "Not a valid date" };
+
+		return ymd;
 	}
 
 	[[nodiscard]] inline auto no_adjustment::adjust(
 		const std::chrono::sys_days& sd,
-		const gregorian::calendar& cal
+		const gregorian::calendar&
 	) const /*noexcept*/ -> std::chrono::sys_days
 	{
-		return gregorian::NoAdjustment.adjust(sd, cal);
+		return sd;
 	}
 
 }

@@ -24,6 +24,8 @@
 
 #include <fin_calendar/employment_situation_publication_day_holiday.h>
 
+#include <preceding.h>
+
 #include <static_data.h>
 #include <known_schedule.h>
 
@@ -1883,11 +1885,11 @@ namespace fin_calendar
 						EmploymentSituationRules
 					);
 
-					auto adjusted_s = adjust(
-						s.get_dates(),
-						Preceding,
-						gregorian::static_data::locate_calendar("America/USA", 2021y / June / 17d) // the federal holidays, with Juneteenth
-					);
+					const auto& federal = gregorian::static_data::locate_calendar("America/USA", 2021y / June / 17d); // the federal holidays, with Juneteenth
+
+					auto adjusted_s = schedule::dates{};
+					for (const auto& d : s.get_dates())
+						adjusted_s.insert(preceding{}.adjust(d, federal));
 
 					return schedule{
 						days_period{ period.get_from() / FirstDayOfJanuary, period.get_until() / LastDayOfDecember },

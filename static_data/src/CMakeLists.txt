@@ -35,6 +35,7 @@ target_link_libraries(${PROJECT_NAME}
   PUBLIC
     calendar
   PRIVATE
+    fin-calendar_business-day-convention
     calendar_static-data
     calendar_static-data_registry
 )

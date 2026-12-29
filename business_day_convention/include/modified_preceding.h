@@ -25,7 +25,7 @@
 #include <chrono>
 
 #include <calendar.h>
-#include <business_day_adjusters.h>
+#include <business_day.h>
 
 
 namespace fin_calendar
@@ -62,7 +62,7 @@ namespace fin_calendar
 			if (result.day() == std::chrono::day{ 1 })
 			{
 				// don't want to move to a different month
-				return gregorian::Following.adjust(ymd, cal);
+				return gregorian::business_day_on_or_after(ymd, &cal);
 			}
 
 			result = std::chrono::sys_days{ result } - std::chrono::days{ 1 };
