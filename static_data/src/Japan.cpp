@@ -29,7 +29,6 @@
 #include <calendar.h>
 #include <annual_holiday_interface.h>
 #include <annual_holidays.h>
-#include <holiday_adjusters.h>
 #include <weekend.h>
 
 #include <utility>
