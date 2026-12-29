@@ -29,7 +29,7 @@
 #include <schedule.h>
 #include <annual_holidays.h>
 #include <calendar.h>
-#include <business_day_adjusters.h>
+#include <holiday_adjusters.h>
 
 
 namespace fin_calendar
