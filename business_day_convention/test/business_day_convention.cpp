@@ -97,4 +97,12 @@ namespace fin_calendar
 		EXPECT_EQ(mp.adjust(d, cal), make_business_day(d, bdc, cal));
 	}
 
+	TEST(business_day_convention, make_business_day_3) // the types which convert to year_month_day or sys_days
+	{
+		const auto& cal = make_calendar_england();
+
+		EXPECT_EQ(2023y / April / 28d, make_business_day(2023y / April / last, modified_following{}, cal)); // a Sunday
+		EXPECT_EQ(sys_days{ 2023y / May / 2d }, make_business_day(2023y / May / Monday[1], modified_following{}, cal)); // a holiday
+	}
+
 }

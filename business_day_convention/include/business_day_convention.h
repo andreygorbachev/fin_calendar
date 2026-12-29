@@ -25,6 +25,7 @@
 #include <chrono>
 #include <variant>
 
+#include <sys_days_like.h>
 #include <calendar.h>
 
 #include "no_adjustment.h"
@@ -61,9 +62,9 @@ namespace fin_calendar
 		);
 	}
 
-	// maybe in this project we should only use year_month_day
-	[[nodiscard]] inline auto make_business_day(
-		const std::chrono::sys_days& sd,
+	template<gregorian::util::sys_days_like T>
+	[[nodiscard]] auto make_business_day(
+		const T& sd,
 		const business_day_convention& bdc,
 		const gregorian::calendar& cal
 	)

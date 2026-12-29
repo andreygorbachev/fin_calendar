@@ -24,6 +24,7 @@
 
 #include <chrono>
 
+#include <sys_days_like.h>
 #include <calendar.h>
 #include <business_day.h>
 
@@ -41,8 +42,9 @@ namespace fin_calendar
 			const gregorian::calendar& cal
 		) const -> std::chrono::year_month_day;
 
+		template<gregorian::util::sys_days_like T>
 		[[nodiscard]] auto adjust(
-			const std::chrono::sys_days& sd,
+			const T& sd,
 			const gregorian::calendar& cal
 		) const -> std::chrono::sys_days;
 
@@ -58,8 +60,9 @@ namespace fin_calendar
 		return gregorian::business_day_on_or_after(ymd, &cal);
 	}
 
-	[[nodiscard]] inline auto following::adjust(
-		const std::chrono::sys_days& sd,
+	template<gregorian::util::sys_days_like T>
+	[[nodiscard]] auto following::adjust(
+		const T& sd,
 		const gregorian::calendar& cal
 	) const -> std::chrono::sys_days
 	{

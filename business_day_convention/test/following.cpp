@@ -99,4 +99,14 @@ namespace fin_calendar
 		EXPECT_THROW(static_cast<void>(bdc.adjust(2026y / February / 29d, c)), domain_error);
 	}
 
+	TEST(following, adjust_6) // the types which convert to year_month_day or sys_days
+	{
+		const auto bdc = following{};
+
+		const auto& c = make_calendar_england();
+
+		EXPECT_EQ(2023y / May / 2d, bdc.adjust(2023y / April / last, c)); // a Sunday
+		EXPECT_EQ(sys_days{ 2023y / May / 2d }, bdc.adjust(2023y / May / Monday[1], c)); // a holiday
+	}
+
 }

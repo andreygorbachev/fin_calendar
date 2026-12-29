@@ -25,6 +25,7 @@
 #include <chrono>
 #include <stdexcept>
 
+#include <sys_days_like.h>
 #include <calendar.h>
 
 
@@ -41,8 +42,9 @@ namespace fin_calendar
 			const gregorian::calendar& cal
 		) const /*noexcept*/ -> std::chrono::year_month_day;
 
+		template<gregorian::util::sys_days_like T>
 		[[nodiscard]] auto adjust(
-			const std::chrono::sys_days& sd,
+			const T& sd,
 			const gregorian::calendar& cal
 		) const /*noexcept*/ -> std::chrono::sys_days;
 
@@ -61,8 +63,9 @@ namespace fin_calendar
 		return ymd;
 	}
 
-	[[nodiscard]] inline auto no_adjustment::adjust(
-		const std::chrono::sys_days& sd,
+	template<gregorian::util::sys_days_like T>
+	[[nodiscard]] auto no_adjustment::adjust(
+		const T& sd,
 		const gregorian::calendar&
 	) const /*noexcept*/ -> std::chrono::sys_days
 	{
