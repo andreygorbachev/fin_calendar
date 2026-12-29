@@ -89,18 +89,12 @@ namespace fin_calendar
 
 	TEST(preceding, adjust_5)
 	{
-		// what if we have a not ok date?
-
 		const auto bdc = preceding{};
 
 		const auto& c = make_calendar_england();
 
-		const auto d1 = 2026y / June / 31d; // effectively first of July (Wednesday)
-		const auto r1 = 2026y / June / 31d;
-		EXPECT_EQ(r1, bdc.adjust(d1, c));
-		const auto d2 = 2026y / February / 29d; // effectively first of March (Sunday)
-		const auto r2 = 2026y / February / 27d;
-		EXPECT_EQ(r2, bdc.adjust(d2, c));
+		EXPECT_THROW(static_cast<void>(bdc.adjust(2026y / June / 31d, c)), domain_error);
+		EXPECT_THROW(static_cast<void>(bdc.adjust(2026y / February / 29d, c)), domain_error);
 	}
 
 }
