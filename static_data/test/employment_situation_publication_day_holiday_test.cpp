@@ -22,12 +22,13 @@
 
 #include <fin_calendar/employment_situation_publication_day_holiday.h>
 
+#include <preceding.h>
+
 #include <static_data.h>
 
 #include <period.h>
 #include <schedule.h>
 #include <annual_holiday_interface.h>
-#include <business_day_adjusters.h>
 
 #include <gtest/gtest.h>
 
@@ -541,11 +542,11 @@ namespace fin_calendar
 			{
 				SCOPED_TRACE(static_cast<int>(y));
 
-				const auto generated = adjust(
-					make_holiday_schedule(util::years_period{ y, y }, EmploymentSituationRules).get_dates(),
-					Preceding,
-					federal
-				); // or should we test these separately? (at the moment we have to do adjust on all the dates, so maybe that adjustment should be done in the _make_holiday method, but then we have to pass the calendar to this class, which is not good)
+				const auto s = make_holiday_schedule(util::years_period{ y, y }, EmploymentSituationRules);
+
+				auto generated = schedule::dates{};
+				for (const auto& d : s.get_dates())
+					generated.insert(preceding{}.adjust(d, federal)); // or should we test these separately? (at the moment we have to do adjust on all the dates, so maybe that adjustment should be done in the _make_holiday method, but then we have to pass the calendar to this class, which is not good)
 
 				auto expected = schedule::dates{};
 				for (const auto& d : _EmploymentSituationReleaseDates)
