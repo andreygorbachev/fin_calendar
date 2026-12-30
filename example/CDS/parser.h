@@ -31,7 +31,7 @@
 #include <istream>
 #include <fstream>
 #include <utility>
-#include <stdexcept> // only when std::chrono::from_stream is not available
+#include <stdexcept>
 #include <vector>
 
 
@@ -59,8 +59,16 @@ inline auto _parse_csv_schedule_storage(std::istream& fs) -> gregorian::schedule
 	for (;;)
 	{
 		auto ymd = _parse_date(fs);
-		if (!fs.fail()) // sometimes we just have an empty line at the end of the file - this should handle it
-			result.insert(std::move(ymd));
+		if (fs.fail())
+		{
+			if (fs.eof()) // the end of the file (also after an empty line at the end)
+				break;
+
+			// not a date (e.g. a line ending in "\r\n" read on Linux): the stream stays failed, so without this the loop would never end
+			throw std::runtime_error{ "Not a date in the file" };
+		}
+
+		result.insert(std::move(ymd));
 
 		if (fs.eof())
 			break;
