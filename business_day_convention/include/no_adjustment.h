@@ -23,6 +23,7 @@
 #pragma once
 
 #include <chrono>
+#include <format>
 #include <stdexcept>
 
 #include <sys_days_like.h>
@@ -58,7 +59,7 @@ namespace fin_calendar
 	) const /*noexcept*/ -> std::chrono::year_month_day
 	{
 		if (!ymd.ok()) // as the other conventions do
-			throw std::domain_error{ "Not a valid date" };
+			throw std::domain_error{ std::format("{}", ymd) };
 
 		return ymd;
 	}
