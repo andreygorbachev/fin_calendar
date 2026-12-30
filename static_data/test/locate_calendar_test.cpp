@@ -116,12 +116,18 @@ namespace fin_calendar
 
 		TEST(locate_calendar, ILS_SHIR)
 		{
-			// SHIR is not published on the holidays in Israel and on some of the holidays abroad
+			// SHIR is not published on the holidays in Israel and, until 2026, on some of the holidays abroad
 			const auto& cal = locate_calendar("ILS-SHIR", 2026y / December / 25d);
 			EXPECT_FALSE(cal.is_business_day(2026y / September / 21d)); // Day of Atonement (Yom Kippur)
 			EXPECT_FALSE(cal.is_business_day(2026y / December / 25d)); // Holiday abroad
 			EXPECT_FALSE(cal.is_business_day(2026y / December / 27d)); // Sunday (a working day in Israel)
 			EXPECT_TRUE(cal.is_business_day(2026y / December / 29d));
+
+			// no holidays abroad from 2027
+			EXPECT_FALSE(cal.is_business_day(2026y / January / 1d));
+			EXPECT_TRUE(cal.is_business_day(2027y / January / 1d));
+			EXPECT_TRUE(cal.is_business_day(2027y / March / 26d)); // Good Friday
+			EXPECT_TRUE(cal.is_business_day(2027y / May / 31d)); // the bank holiday in London and Memorial Day in the US
 		}
 
 		TEST(locate_calendar, unknown)

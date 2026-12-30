@@ -160,7 +160,7 @@ namespace fin_calendar
 			const auto _2027 = schedule::dates
 			{
 				// from "The dates in 2026-2027, when SHIR will not be published" (Bank of Israel, 2 July 2026)
-				// (no "Holiday abroad" dates are listed for 2027 yet)
+				// (no "Holiday abroad" dates from 2027, see below)
 				2027y / March / 23d, // Purim
 				2027y / March / 24d, // Shushan Purim
 				2027y / April / 21d, // Eve of Passover
@@ -182,10 +182,18 @@ namespace fin_calendar
 			}
 
 
-			// the days when SHIR is not published are Saturdays, Sundays and the dates which the Bank of Israel announces on its website: the holidays in Israel and some of the holidays abroad
+			// the days when SHIR is not published are Saturdays, Sundays and the dates which the Bank of Israel announces on its website:
+			// the holidays in Israel, the other days when the Bank is closed and, until 2026, some of the holidays abroad
 			// (so it is not a calendar of a place, and FpML has a code of its own for it: https://www.fpml.org/ticket/1374/)
 			//
-			// from https://www.boi.org.il/media/egfjmggc/dates-when-shir-will-not-be-published.pdf
+			// in July 2026 the Bank decided not to use the holidays abroad from 2027 (https://boi.org.il/en/economic-roles/financial-markets/shir/publications-and-updates),
+			// e.g. SHIR is published on 1 January 2027 (the representative exchange rates are not, they still follow the holidays abroad)
+			//
+			// from https://www.boi.org.il/media/egfjmggc/dates-when-shir-will-not-be-published.pdf (7 August 2025, for 2025 and 2026)
+			// and https://www.boi.org.il/media/qvgjjwoh/20260702-%D7%99%D7%9E%D7%99%D7%9D-%D7%91%D7%94%D7%9D-%D7%9C%D7%90-%D7%9E%D7%AA%D7%A4%D7%A8%D7%A1%D7%9D-%D7%A9%D7%99%D7%A8-%D7%90%D7%A0%D7%92%D7%9C%D7%99%D7%AA.pdf (2 July 2026, for 2026 and 2027)
+			//
+			// ToDo: once there are rules (a generated part), a version for the decision of July 2026, as the rules before and after it are different,
+			// and maybe a version for each yearly list as well (as in GB/MPC), as the Bank chose the holidays abroad every year
 			auto make_SHIR_calendar_versions() -> calendar_versions
 			{
 				auto cal0 = calendar{
