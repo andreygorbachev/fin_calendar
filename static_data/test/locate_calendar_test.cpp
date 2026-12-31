@@ -83,6 +83,9 @@ namespace fin_calendar
 			const auto as_of_date = 2026y / December / 25d;
 
 			EXPECT_EQ(gregorian::static_data::locate_calendar("Europe/Warsaw", as_of_date), locate_calendar("PLWA", as_of_date));
+			EXPECT_EQ(gregorian::static_data::locate_calendar("Europe/Paris", as_of_date), locate_calendar("FRPA", as_of_date));
+			EXPECT_EQ(gregorian::static_data::locate_calendar("Europe/Amsterdam", as_of_date), locate_calendar("NLAM", as_of_date));
+			EXPECT_EQ(gregorian::static_data::locate_calendar("Europe/Amsterdam", as_of_date), locate_calendar("NLRO", as_of_date));
 			EXPECT_EQ(gregorian::static_data::locate_calendar("Africa/Johannesburg", as_of_date), locate_calendar("ZAJO", as_of_date));
 
 			EXPECT_EQ(gregorian::static_data::locate_calendar("Australia/Melbourne", as_of_date), locate_calendar("AUME", as_of_date));

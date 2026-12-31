@@ -63,6 +63,14 @@ namespace fin_calendar
 
 				{ "PLWA", gregorian::static_data::_locate_calendar_versions("Europe/Warsaw") }, // Warsaw: so far the same days as the public holidays in Poland (PolSTR is published on exactly these days)
 
+				// Paris, Amsterdam and Rotterdam: our best guess is the same days as the public holidays (the days banks are open for general business, e.g. their offices),
+				// as there is no rate or payment system of their own: the euro has €STR and TARGET (see EUTA), and euro payments there follow TARGET, not the public holidays
+				// (e.g. https://www.abnamro.nl/nl/zakelijk/producten/digitaal-bankieren/betalingsverkeer-tijdens-feestdagen.html, retrieved on December 31, 2026: SEPA payments are open on King's Day
+				// and closed on May 1); FpML has both NLAM and NLRO, so they could differ, but there is nothing to show that they do
+				{ "FRPA", gregorian::static_data::_locate_calendar_versions("Europe/Paris") }, // Paris: our best guess is the same days as the public holidays in France
+				{ "NLAM", gregorian::static_data::_locate_calendar_versions("Europe/Amsterdam") }, // Amsterdam: our best guess is the same days as the public holidays in the Netherlands
+				{ "NLRO", gregorian::static_data::_locate_calendar_versions("Europe/Amsterdam") }, // Rotterdam: the same as Amsterdam
+
 				{ "SEST", Sweden::make_SEST_calendar_versions() }, // Stockholm: the Riksbank's banking days (the public holidays, Midsummer Eve, Christmas Eve and New Year's Eve): SWESTR publication
 
 				{ "NOOS", Norway::make_NOOS_calendar_versions() }, // Oslo: Norges Bank's settlement days (the public holidays and Christmas Eve): Nowa publication
