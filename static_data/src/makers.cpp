@@ -87,6 +87,11 @@ namespace fin_calendar
 				// to be added later: NYSE
 
 				{ "CATO", &make_once<Canada::make_CATO_calendar_versions> }, // Toronto: the IIAC (from 2026 CFFiM) recommended closings of the domestic bond and money markets (the Toronto banking days, which CORRA follows)
+				{ "CAOT", &make_once<Canada::make_CATO_calendar_versions> }, // Ottawa: the same days as CATO (an Ontario city, with the same domestic bond and money market closures - our choice)
+				{ "CAVA", []() -> const calendar_versions& { return gregorian::static_data::_locate_calendar_versions("America/Vancouver"); } }, // Vancouver: the same days as the holidays of British Columbia law (the Interpretation Act) - our choice, as banks are federally regulated
+				{ "CACL", []() -> const calendar_versions& { return gregorian::static_data::_locate_calendar_versions("America/Edmonton"); } }, // Calgary: the same days as the holidays of Alberta law (the Interpretation Act) - our choice, as banks are federally regulated
+				{ "CAWI", []() -> const calendar_versions& { return gregorian::static_data::_locate_calendar_versions("America/Winnipeg"); } }, // Winnipeg: the same days as the holidays of Manitoba law (the Interpretation Act) - our choice, as banks are federally regulated
+				{ "CAFR", []() -> const calendar_versions& { return gregorian::static_data::_locate_calendar_versions("America/Moncton"); } }, // Fredericton: the same days as the holidays of New Brunswick law (the Interpretation Act) - our choice, as banks are federally regulated
 
 				{ "BRBD", &make_once<Brazil::make_BRBD_calendar_versions> }, // Brazil business days: ANBIMA
 
