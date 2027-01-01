@@ -123,6 +123,7 @@ namespace fin_calendar
 		{
 
 			[[nodiscard]] auto make_AUSY_calendar_versions() -> calendar_versions;
+			[[nodiscard]] auto make_AUCA_calendar_versions() -> calendar_versions;
 
 		}
 

@@ -100,6 +100,11 @@ namespace fin_calendar
 
 				{ "AUSY", &make_once<Australia::make_AUSY_calendar_versions> }, // Sydney: the public holidays in New South Wales and the NSW Bank Holiday
 				{ "AUME", []() -> const calendar_versions& { return gregorian::static_data::_locate_calendar_versions("Australia/Melbourne"); } }, // Melbourne: the same days as the public holidays in Victoria
+				{ "AUBR", []() -> const calendar_versions& { return gregorian::static_data::_locate_calendar_versions("Australia/Brisbane"); } }, // Brisbane: the same days as the public holidays in Queensland, with the show holiday of the Brisbane area (the Ekka)
+				{ "AUAD", []() -> const calendar_versions& { return gregorian::static_data::_locate_calendar_versions("Australia/Adelaide"); } }, // Adelaide: the same days as the public holidays in South Australia (all Sundays and public holidays are bank holidays there, section 7 of the Public Holidays Act 2023)
+				{ "AUPE", []() -> const calendar_versions& { return gregorian::static_data::_locate_calendar_versions("Australia/Perth"); } }, // Perth: the same days as the public holidays in Western Australia (section 5 of the Public and Bank Holidays Act 1972: the days in its Second Schedule "shall be public holidays and bank holidays throughout the State")
+				{ "AUCA", &make_once<Australia::make_AUCA_calendar_versions> }, // Canberra: the public holidays in the Australian Capital Territory and the ACT bank holiday
+				{ "AUDA", []() -> const calendar_versions& { return gregorian::static_data::_locate_calendar_versions("Australia/Darwin"); } }, // Darwin: the same days as the public holidays in the Northern Territory, with Darwin Show Day
 				// (AONIA is published when banks are open in Sydney or Melbourne, so on the business days of AUSY & AUME)
 
 				{ "NZBD", &make_once<New_Zealand::make_NZBD_calendar_versions> }, // New Zealand Business Day (from its adoption on 28 April 2025): the national public holidays

@@ -128,6 +128,53 @@ namespace fin_calendar
 				return result;
 			}
 
+
+
+			// Canberra (AUCA): the days when banks are closed in Canberra - the public holidays of the Australian Capital Territory (Australia/Canberra in calendar_static-data)
+			// and the ACT bank holiday: "The Holidays Act 1958 includes bank holidays. In the ACT, there is a bank holiday on the first Monday in August."
+			// (https://www.act.gov.au/living-in-the-act/public-holidays-school-terms-and-daylight-saving, section 4 of the Act)
+			//
+			// the bank holiday is not a public holiday in the ACT, so it is not in Australia/Canberra
+
+			namespace ACT_Bank_Holiday
+			{
+
+				// the lists do not give the dates, only the rule (e.g. "In addition to the above public holidays, there is a bank holiday on the first Monday in August"
+				// in https://www.act.gov.au/__data/assets/pdf_file/0017/3003713/ACT-Public-Holidays-2029.pdf), so all of them are generated for now;
+				// if the dates are found published by the ACT Government (or the history of section 4 of the Holidays Act 1958 is checked),
+				// a known part could be added here, as for the NSW Bank Holiday above - contributions welcome
+				static auto _make_generated_schedule_0() -> schedule
+				{
+					constexpr auto BankHoliday = weekday_indexed_holiday{ August / Monday[1] }; // the first Monday in August
+
+					const auto rules = annual_holiday_storage{
+						&BankHoliday,
+					};
+
+					return make_holiday_schedule(
+						years_period{ 2012y, Epoch.get_until().year() },
+						rules
+					);
+				}
+
+			}
+
+
+			auto make_AUCA_calendar_versions() -> calendar_versions
+			{
+				// a single version, as the bank holiday was the first Monday in August in all the years covered
+				const auto bank_holiday = calendar{
+					NoWeekend,
+					ACT_Bank_Holiday::_make_generated_schedule_0()
+				};
+
+				auto result = calendar_versions{};
+				for (const auto& [date, cal] : gregorian::static_data::_locate_calendar_versions("Australia/Canberra"))
+					result.emplace(date, cal | bank_holiday);
+
+				return result;
+			}
+
 		}
 
 	}
